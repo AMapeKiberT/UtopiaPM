@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="1096px"
+   height="819px"
+   style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+   id="svg13"
+   sodipodi:docname="upm_box.svg"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs13" />
+  <sodipodi:namedview
+     id="namedview13"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.35355339"
+     inkscape:cx="-336.58283"
+     inkscape:cy="172.53405"
+     inkscape:window-width="2048"
+     inkscape:window-height="1152"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg13" />
+  <g
+     id="g1">
+    <path
+       style="opacity:0.991"
+       fill="#000000"
+       d="m 548.5,13.5 417,154.5 127.9062,164.23724 v 0.003 L 964.375,287.125 964.61612,647.61612 548.50563,801.4727 131.61612,646.73223 133.00628,388.625 21.597272,345.22855 140.97487,168.73744 Z"
+       id="path1"
+       sodipodi:nodetypes="cccccccccccc" />
+  </g>
+  <g
+     id="g2">
+    <path
+       style="opacity:1"
+       fill="#fefefe"
+       d="m 548.5,22.5 v 305 L 148.5,172 Z"
+       id="path2"
+       sodipodi:nodetypes="cccc" />
+  </g>
+  <g
+     id="g3">
+    <path
+       style="opacity:1"
+       fill="#fefefe"
+       d="M 142.2955,176.17417 548.5,334.5 438,497.5 30.5,342.5 Z"
+       id="path3"
+       sodipodi:nodetypes="ccccc" />
+  </g>
+  <g
+     id="g4">
+    <path
+       style="opacity:1"
+       fill="#fefefe"
+       d="m 955.5,179.5 1,462 -407.99085,151.42299 -0.005,-458.42255 z"
+       id="path4"
+       sodipodi:nodetypes="ccccc" />
+  </g>
+  <g
+     id="g5">
+    <path
+       style="opacity:1"
+       fill="#000000"
+       d="M 933.91421,295.1967 933.5,607.5 l -45.5,17 -0.5,-307 z"
+       id="path5"
+       sodipodi:nodetypes="ccccc" />
+  </g>
+  <g
+     id="g6">
+    <path
+       style="opacity:1"
+       fill="#000000"
+       d="M 881.11872,337.23483 881,454.5 l -16,47 -45.5,16.99219 v 0 z"
+       id="path6"
+       sodipodi:nodetypes="cccccc" />
+  </g>
+  <g
+     id="g7">
+    <path
+       style="opacity:1"
+       fill="#000000"
+       d="m 796,353.03125 -0.004,0.008 0.006,-0.003 L 837.5,445 814.88388,513.20711 800.5,481.5 l -1.5,176 -44,17 v -306 z"
+       id="path7"
+       sodipodi:nodetypes="cccccccccc" />
+  </g>
+  <g
+     id="g8">
+    <path
+       style="opacity:1"
+       fill="#000000"
+       d="m 695.5,392.5 45.5,42 -0.5,66 -44,17 z"
+       id="path8"
+       sodipodi:nodetypes="ccccc" />
+  </g>
+  <g
+     id="g9">
+    <path
+       style="opacity:1"
+       fill="#000000"
+       d="M 689.5221,393.41724 689.5,456.5 l -62.5,24 -1,242 -43.5,17 v -305 z"
+       id="path9"
+       sodipodi:nodetypes="ccccccc" />
+  </g>
+  <g
+     id="g10">
+    <path
+       style="opacity:1"
+       fill="#fefefe"
+       d="m 222.625,422.625 62.75,24 0.125,147.875 -62.5,-23 z"
+       id="path10"
+       sodipodi:nodetypes="ccccc" />
+  </g>
+  <g
+     id="g11">
+    <path
+       style="opacity:1"
+       fill="#fefefe"
+       d="M 463.01294,471.79289 463,668.5 l -62.5468,38.82322 0.72358,-216.96664 -0.008,-0.004 38.625,14.44064 z"
+       id="path11"
+       sodipodi:nodetypes="ccccccc" />
+  </g>
+  <g
+     id="g12">
+    <path
+       style="opacity:1"
+       fill="#000000"
+       d="M 739.5,509.5 C 740.239,509.369 740.906,509.536 741.5,510C 725.833,536.333 710.167,562.667 694.5,589C 674.247,596.806 653.913,604.306 633.5,611.5C 633.5,590.833 633.5,570.167 633.5,549.5C 669.13,536.738 704.463,523.404 739.5,509.5 Z"
+       id="path12" />
+  </g>
+  <g
+     id="g13">
+    <path
+       style="opacity:1"
+       fill="#fefefe"
+       d="m 222.49854,579.5039 0.001,-0.004 173.88526,61.48437 0.25,66.375 -110.375,-41.75 -63.76172,-86.10547 z"
+       id="path13"
+       sodipodi:nodetypes="ccccccc" />
+  </g>
+</svg>
