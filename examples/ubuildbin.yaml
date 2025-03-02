@@ -1,0 +1,34 @@
+# Example ubuild.yaml file for downloading and installing the program without building it from source.
+
+name: "DDNet"
+version: "19.0"
+
+source:
+    type: "bin"
+    url: "https://ddnet.org/downloads/DDNet-19.0-linux_x86_64.tar.xz"
+
+dependencies:
+    - "tar"
+
+# format the desktop file into ubuild
+
+desktop: |
+    [Desktop Entry]
+    Type=Application
+    Name=DDNet
+    GenericName=Platform Game
+    Exec=DDNet %u
+    Icon=ddnet
+    Terminal=false
+    Keywords=game;multiplayer;
+    Categories=Game;ArcadeGame;
+    MimeType=x-scheme-handler/ddnet;
+    Comment=Launch DDNet
+
+install: # install the unarchived .tar to apps/DDNet
+    - "tar -xf DDNet-19.0-linux_x86_64.tar.xz -C %apps%"
+    - "utodesktop --from %desktop% --as ddnet.desktop"
+
+uninstall:
+    - "utoinstall -u %apps%/DDNet"
+    - "utodesktop --remove ddnet.desktop"

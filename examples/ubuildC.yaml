@@ -1,0 +1,31 @@
+# Example ubuild.yaml file for building a program from source with CMake. [a game with lots of files]
+
+# The name of the program
+name: "DDNet"
+version: "19.0"
+
+# The source code of the program
+source:
+    # The URL of the source code
+    type: "git"
+    args: "--recursive" # at the official docs for building DDNet, it includes the libraries [~330MiB]
+    url: "https://github.com/ddnet/ddnet"
+
+dependencies:
+    - "cmake"
+    - "make"
+    - "gcc"
+    - "clang"
+
+build: # Build runs at ~/.utopiapm/builds/DDNet
+    - "cmake -Bbuild"
+    - "cmake --build build"
+
+install:
+    - "utodesktop other/ddnet.desktop" # adds to the start menu.
+    - "utoinstall build %apps%/DDNet"
+
+uninstall:
+    - "utoinstall -u %apps%/DDNet"
+    - "rm -rf build" # remove the build directory
+    - "utodesktop --remove ddnet.desktop"

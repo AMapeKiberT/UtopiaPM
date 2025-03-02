@@ -1,0 +1,32 @@
+# Example ubuild.yaml file for building a program from source.
+
+# The name of the program
+name: "utofetch"
+version: "0.1.0"
+
+# The source code of the program
+source:
+    # The URL of the source code
+    type: "git"
+    url: "https://codeberg.org/UtopiaDevs/utopiafetch.git"
+
+# Dependencies
+dependencies:
+    # The list of dependencies
+    - "git"
+    - "cargo"
+    - "rustc"
+
+# The build script
+# Build runs at ~/.utopiapm/builds/utofetch
+build:
+    - "cargo build --release"
+
+# The install script
+install:
+    - "utoinstall target/release/utofetch %apps%/bin"
+
+# The uninstall script
+uninstall:
+    - "utoinstall -u %apps%/bin/utofetch"
+    - "cargo clean"
