@@ -1,6 +1,17 @@
+use execution::execute;
+
 mod ubuild;
+mod cmds;
+mod execution;
 
 fn main() {
-    println!("Hello, world!");
-    ubuild::parse_ubuild();
+    let cmd = cmds::main();
+    match cmd {
+        Ok(cmd) => {
+            execute(cmd);
+        },
+        Err(e) => {
+            println!("{}", e);
+        }
+    }
 }
