@@ -2,7 +2,6 @@
 
 name: "DDNet"
 version: "19.0"
-arch: "x86_64"
 
 source:
     type: "bin"
@@ -13,7 +12,7 @@ dependencies:
 
 # format the desktop file into ubuild
 
-desktop: |
+desktop: |- # the desktop file for the program
     [Desktop Entry]
     Type=Application
     Name=DDNet

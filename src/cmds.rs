@@ -24,7 +24,7 @@ pub fn main() -> Result<String, Box<dyn std::error::Error>> {
     let args = std::env::args();
     let args = [&args.collect::<Vec<String>>()[1..]].concat();
     if args.len() < 1 {
-        return Err("\x1b[1m\x1b[31mFatal. \x1b[39mNo commands specified [help for the list of commands]".into());
+        return Err("\x1b[1m\x1b[31mFatal. \x1b[39mNo commands specified [help for the list of commands]\x1b[22m".into());
     }
     for (k, v) in hash.iter() {
         if k.contains(&args[0].as_str()) {
@@ -34,5 +34,5 @@ pub fn main() -> Result<String, Box<dyn std::error::Error>> {
             return Ok(cmd);
         }
     }
-    return Err("\x1b[1m\x1b[31mFatal. \x1b[39mCommand not found [help for the list of commands]".into());
+    return Err("\x1b[1m\x1b[31mFatal. \x1b[39mCommand not found [help for the list of commands]\x1b[22m".into());
 }

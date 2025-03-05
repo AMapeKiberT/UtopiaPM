@@ -3,7 +3,6 @@
 # The name of the program
 name: "DDNet"
 version: "19.0"
-arch: "x86_64"
 
 # The source code of the program
 source:

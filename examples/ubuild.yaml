@@ -3,7 +3,6 @@
 # The name of the program
 name: "utofetch"
 version: "0.1.0"
-arch: "x86_64"
 
 # The source code of the program
 source:
