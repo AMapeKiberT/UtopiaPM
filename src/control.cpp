@@ -3,6 +3,7 @@
 //
 
 #include "control.h"
+#include "operations/install.h"
 
 int execute_command(
     std::vector<std::string> packages
@@ -19,7 +20,7 @@ int execute_command(
         // TODO: (push packages that need updates for to the list of packages)
     }
     if (install) {
-        // install_func()
+        install_func();
         // TODO: insert the actual install function (self-explanatory)
     }
     if (rm) {
