@@ -46,12 +46,16 @@ std::vector<std::string> parse_flag_chunks(
 void initialize_args() {
     args["-S"]      =           INSTALL;
     args["-i"]      =           INSTALL;
+    args["i"]      =           INSTALL;
+    args["a"]      =           INSTALL;
     args["install"] =           INSTALL;
-    args["in"]      =           INSTALL;
+    args["inst"]      =           INSTALL;
     args["add"]     =           INSTALL;
 
     args["-R"]      =           REMOVE;
     args["-d"]      =           REMOVE;
+    args["r"]      =           REMOVE;
+    args["d"]      =           REMOVE;
     args["remove"]  =           REMOVE;
     args["delete"]  =           REMOVE;
     args["del"]     =           REMOVE;
