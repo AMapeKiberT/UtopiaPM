@@ -11,9 +11,10 @@
 #include <format>
 #include <iostream>
 #include <ostream>
-#include "control.h"
 
 std::vector<std::string> parse_flag_chunks(std::unordered_map<std::string, int> args, const std::string &chunk);
+
+inline std::vector<std::string> packages;
 
 enum Args {
     NONE,

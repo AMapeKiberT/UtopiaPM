@@ -116,7 +116,6 @@ int parse_args(const int argc, char **argv) {
             parsedVec.end()
         );
     }
-    std::vector<std::string> packages;
     for (const auto & parsed_argument : parsed_arguments) {
         switch (args[parsed_argument]) {
             case INSTALL:
@@ -156,5 +155,5 @@ int parse_args(const int argc, char **argv) {
         std::cerr << "\x1b[1mUse help or -h for more information\x1b[0m" << std::endl;
         return 1;
     }
-    return execute_command(packages);
+    return 0;
 }

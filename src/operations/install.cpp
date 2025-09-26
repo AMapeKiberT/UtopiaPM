@@ -12,6 +12,5 @@ int install_func() {
     int result = downloading();
 
 
-
-
+    return 0;
 }
