@@ -2,25 +2,41 @@ cmake_minimum_required(VERSION 4.1)
 project(upm CXX)
 
 set(CMAKE_CXX_STANDARD 26)
-set(CMAKE_CXX_COMPILER "clang++")
+
+include(FetchContent)
+
+FetchContent_Declare(
+        yyjson
+        GIT_REPOSITORY https://github.com/ibireme/yyjson.git
+        GIT_TAG master
+)
+
+FetchContent_MakeAvailable(yyjson)
 
 find_package(CURL REQUIRED)
 find_package(LibArchive REQUIRED)
 
-add_executable(upm src/main.cpp
+add_executable(upm
+        src/main.cpp
         src/args.cpp
         src/args.h
         src/operations/download.cpp
         src/operations/download.h
-        src/operations/install.cpp
-        src/operations/remove.cpp
-        src/operations/install.h
-        src/operations/decompress.cpp
-        src/operations/decompress.h
-        src/hash/shasums.h
-        src/hash/md5sums.cpp
-        src/hash/md5sums.h
-        src/hash/shasums.cpp)
+        src/operations/install/install.cpp
+        src/operations/remove/remove.cpp
+        src/operations/install/install.h
+        src/operations/archive/decompress.cpp
+        src/operations/archive/decompress.h
+        src/operations/json/parse_ubuild.cpp
+        src/operations/json/parse_ubuild.h
+        src/operations/json/serialize.cpp
+        src/operations/json/serialize.h
+)
 
-target_link_libraries(upm ${CURL_LIBRARIES}
-        LibArchive::LibArchive)
+target_link_libraries(
+        upm # executable name
+        # Next are packages that need to be linked
+        ${CURL_LIBRARIES}
+        LibArchive::LibArchive
+        yyjson
+)

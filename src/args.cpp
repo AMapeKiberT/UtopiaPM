@@ -10,6 +10,9 @@ std::vector<std::string> parse_flag_chunks(
 ) {
     std::vector<std::string> found;
     char prefix = chunk[0];
+    if (chunk.size() == 1) {
+        return {chunk};
+    }
     // if (chunk.size() > 1 && chunk[1] == prefix) {
     // WE DON'T NEED THIS. OUR PROGRAM DOES NOT USE -- FLAGS
     // AND EVEN IF IT WOULD IT DOESN'T NEED THIS BIG ASS CHUNK OF CODE

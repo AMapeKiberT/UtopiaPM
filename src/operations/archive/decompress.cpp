@@ -8,11 +8,9 @@
 #include <filesystem>
 #include <unistd.h>
 #include <pwd.h>
-#include "download.h"
+#include "decompress.h"
 
-int decompress() {
-    // getting path to downloaded file:
-    const std::string& archive_path = getDownloadedFile();
+int decompress(const std::string &archive_path, const std::string &archive_name) {
     if (archive_path.empty()) {
         std::cerr << "No downloaded file found" << std::endl;
         return 1;
@@ -22,8 +20,7 @@ int decompress() {
     const char* homeDir = getenv("HOME");
     if (homeDir == nullptr) {
         // if not home variable:
-        struct passwd* pw = getpwuid(getuid());
-        if (pw) {
+        if (const struct passwd* pw = getpwuid(getuid())) {
             homeDir = pw->pw_dir;
         } else {
             std::cerr << "Couldn't determine home directory" << std::endl;
@@ -31,20 +28,17 @@ int decompress() {
         }
     }
 
-    const std::string& archive_name = getArchiveName();
     // set path to extract
-    std::string target_dir = std::string(homeDir) + "/.bin/" + archive_name + "/";
+    const std::string target_dir = std::string(homeDir) + "/.bin/" + archive_name + "/";
     std::filesystem::create_directories(target_dir);
 
-    struct archive *a;
     struct archive_entry *entry;
-    int r;
 
-    a = archive_read_new();
+    struct archive *a = archive_read_new();
     // add support zstd and tar
     archive_read_support_filter_all(a);
     archive_read_support_format_all(a);
-    r = archive_read_open_filename(a, archive_path.c_str(), 10240);
+    int r = archive_read_open_filename(a, archive_path.c_str(), 10240);
     if (r != ARCHIVE_OK) {
         std::cerr << "error open archive: " << archive_error_string(a) << std::endl;
         archive_read_free(a);

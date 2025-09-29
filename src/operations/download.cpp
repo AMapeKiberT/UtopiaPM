@@ -80,5 +80,5 @@ int downloading() {
         return downloadedfile;
     }
     const std::string& getArchiveName() {
-        return archivename;
+    return archivename;
 }

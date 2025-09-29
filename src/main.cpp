@@ -1,9 +1,11 @@
+#include <filesystem>
+#include <fstream>
+
 #include "args.h"
-#include "operations/install.h"
+#include "operations/install/install.h"
 
 int main(const int argc, char **argv) {
-    int result = parse_args(argc,argv);
-    if (result != 0) {
+    if (const int result = parse_args(argc,argv); result != 0) {
         return result;
     }
     if (update) {

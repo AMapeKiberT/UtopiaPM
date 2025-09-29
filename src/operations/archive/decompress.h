@@ -5,8 +5,6 @@
 #ifndef UPM_DECOMPRTARZSTD_H
 #define UPM_DECOMPRTARZSTD_H
 
-int archive();
-int decompressTar();
-int decompress();
+int decompress(const std::string &archive_path, const std::string &archive_name);
 
 #endif //UPM_DECOMPRTARZSTD_H
