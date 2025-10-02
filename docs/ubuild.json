@@ -1,0 +1,24 @@
+{
+  "name": "uwufetch",
+  "description": "A meme system info tool for Linux, based on nyan/uwu trend on r/linuxmasterrace.",
+  "arch": "any",
+  "author": "ad-oliviero",
+  "url": "https://github.com/ad-oliviero/uwufetch",
+  "license": "GPL-3.0",
+  "version": "master",
+  "repository": "core",
+  "build_deps": [
+    "make"
+  ],
+  "source": "git+https://github.com/TheDarkBug/uwufetch.git",
+  "type": "compile",
+  "build": [
+    "make build"
+  ],
+  "install": [
+    "cp uwufetch $HOME/.bin/uwufetch"
+  ],
+  "install_root": [
+    "sudo make install"
+  ]
+}

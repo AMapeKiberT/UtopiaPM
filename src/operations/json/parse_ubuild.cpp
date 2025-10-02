@@ -14,7 +14,7 @@
 std::pair<int,Ubuild> parse_ubuild(const std::filesystem::path& pkgPath) {
     std::ifstream is(pkgPath.string()+"/ubuild.json");
     if (!is.is_open()) {
-        std::cerr << "Can't open ubuild.json" << std::endl;
+        std::cerr << "\x1b[31;1mError: \x1b[39mCan't open ubuild.json\x1b[0m" << std::endl;
         Ubuild empty{};
         std::pair<int, Ubuild> result = {-1, empty};
         return result;

@@ -4,10 +4,23 @@
 #include "args.h"
 #include "operations/install/install.h"
 
-int main(const int argc, char **argv) {
-    if (const int result = parse_args(argc,argv); result != 0) {
-        return result;
+int init_dirs() {
+    const char * user_c = getenv("USER");
+    if (user_c == nullptr) {
+        return 1;
     }
+    if (const std::string username(user_c); username != "root") {
+        if (!std::filesystem::exists(std::filesystem::path(std::format("/home/{}/.bin", username))))
+            std::filesystem::create_directory(std::format("/home/{}/.bin", username));
+        if (!std::filesystem::exists(std::filesystem::path(std::format("/home/{}/.cache/upm", username))))
+            std::filesystem::create_directory(std::format("/home/{}/.cache/upm", username));
+    }
+    return 0;
+}
+
+int main(const int argc, char **argv) {
+    if (const int init_res = init_dirs(); init_res != 0) return init_res;
+    if (const int result = parse_args(argc,argv); result != 0) return result;
     if (update) {
         // update_func()
         // TODO: insert actual update function (update repository)

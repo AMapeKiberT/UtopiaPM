@@ -30,12 +30,12 @@ Ubuild serialize_ubuild(const std::string& jsonString) {
     auto* source = yyjson_obj_get(root, "source");
     auto* type = yyjson_obj_get(root, "type");
     auto* license = yyjson_obj_get(root, "license");
-    auto deps = parse_array(yyjson_obj_get(root, "deps"));
-    auto opt_deps = parse_array(yyjson_obj_get(root, "opt_deps"));
-    auto build_deps = parse_array(yyjson_obj_get(root, "build_deps"));
-    auto build = parse_array(yyjson_obj_get(root, "build"));
-    auto install = parse_array(yyjson_obj_get(root, "install"));
-    auto install_root = parse_array(yyjson_obj_get(root, "install_root"));
+    const auto deps = parse_array(yyjson_obj_get(root, "deps"));
+    const auto opt_deps = parse_array(yyjson_obj_get(root, "opt_deps"));
+    const auto build_deps = parse_array(yyjson_obj_get(root, "build_deps"));
+    const auto build = parse_array(yyjson_obj_get(root, "build"));
+    const auto install = parse_array(yyjson_obj_get(root, "install"));
+    const auto install_root = parse_array(yyjson_obj_get(root, "install_root"));
 
     Ubuild newUbuild(
         yyjson_get_str(name),
