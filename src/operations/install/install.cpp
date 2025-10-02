@@ -86,6 +86,10 @@ int perform_build(const std::vector<std::string>& build_cmds, std::filesystem::p
 }
 
 int install_func() {
+    if (packages.size() < 1) {
+        std::cerr
+        <<"\x1b[1mNo work to do.\x1b[0m" << std::endl;
+    }
     for (const std::string& package : packages) {
         std::filesystem::path p(package);
         std::string ext = p.extension().string();
