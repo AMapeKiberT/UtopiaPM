@@ -1,8 +1,8 @@
 #include <filesystem>
 #include <fstream>
-
 #include "args.h"
 #include "operations/install/install.h"
+#include "operations/verification/verification.h"
 
 int init_dirs() {
     const char * user_c = getenv("USER");
@@ -31,6 +31,19 @@ int main(const int argc, char **argv) {
         // TODO: (push packages that need updates for to the list of packages)
     }
     if (install) {
+        int gpg_result = verify_gpg("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.asc");
+        if (gpg_result == 0) {
+            std::cout << "Signature is valid" << std::endl;
+        } else {
+            std::cout << "\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m" << std::endl;
+        }
+
+        int hash_result = verify_hash("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.blake2b512");
+        if (hash_result == 0) {
+            std::cout << "Hash is valid" << std::endl;
+        } else {
+            std::cout << "\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m" << std::endl;
+        }
         install_func();
         // TODO: insert the actual install function (self-explanatory)
     }

@@ -13,8 +13,11 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(yyjson)
 
+find_package(PkgConfig REQUIRED)
 find_package(CURL REQUIRED)
 find_package(LibArchive REQUIRED)
+pkg_check_modules(GPGME REQUIRED gpgme)
+pkg_check_modules(GCRYPT REQUIRED libgcrypt)
 
 add_executable(upm
         src/main.cpp
@@ -31,7 +34,11 @@ add_executable(upm
         src/operations/json/parse_ubuild.h
         src/operations/json/serialize.cpp
         src/operations/json/serialize.h
+        src/operations/verification/verification.cpp
+        src/operations/verification/verification.h
 )
+
+target_include_directories(upm PRIVATE ${GPGME_INCLUDE_DIRS} ${GCRYPT_INCLUDE_DIRS})
 
 target_link_libraries(
         upm # executable name
@@ -39,4 +46,6 @@ target_link_libraries(
         ${CURL_LIBRARIES}
         LibArchive::LibArchive
         yyjson
+        ${GCRYPT_LIBRARIES}
+        ${GPGME_LIBRARIES}
 )
