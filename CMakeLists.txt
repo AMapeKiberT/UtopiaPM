@@ -1,15 +1,25 @@
 cmake_minimum_required(VERSION 4.1)
-project(upm)
+project(upm C)
 
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_C_STANDARD 23)
 
 find_package(CURL REQUIRED)
 
-add_executable(upm src/main.cpp
-        src/download.cpp
-        src/args.cpp
-        src/args.h
-        src/control.cpp
-        src/control.h)
+add_executable(
+        upm
+        src/main.c
+        src/init_dirs.c
+        src/init_dirs.h
+)
 
 target_link_libraries(upm ${CURL_LIBRARIES})
+
+enable_testing()
+
+add_executable(
+        upm_tests
+        src/tests/test_dirs.c
+        src/init_dirs.c
+        src/init_dirs.h)
+
+add_test(NAME upm_tests COMMAND upm_tests)
