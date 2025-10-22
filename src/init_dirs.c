@@ -47,9 +47,7 @@ int create_directory(const char* path) {
 
 int init_dirs() {
     const char * username = whoami();
-    printf("Username: %s\n", username);
     char * homeEnv = getenv("HOME");
-    printf("HomeEnv: %s\n", homeEnv);
     if (homeEnv == NULL || username == NULL) {
         return 1;
     }
