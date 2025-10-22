@@ -15,8 +15,4 @@ int main(int argc, char **argv) {
     bindtextdomain("upm", "../locale"); // путь относительно проекта
     textdomain("upm");
 
-    const int init_res = init_dirs();
-    if (init_res != 0) {
-        return init_res;
-    }
 }
