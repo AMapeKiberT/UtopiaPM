@@ -29,7 +29,7 @@ int test_dirs() {
     if (check_for_existence(fname)) {
         printf("OK. ~/.bin exists.\n");
     } else {
-        printf("Error: ~/.bin does not exist. Function failure.\n");
+        printf("Error: ~/.bin does not exist.\n");
         return 1;
     }
     if (check_for_existence(fname2)) {
