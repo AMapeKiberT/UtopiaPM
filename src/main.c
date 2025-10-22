@@ -5,14 +5,14 @@
 #include <unistd.h>
 #include <libintl.h>
 #include <locale.h>
-#include "init_dirs.h"
+#include "utils/init_dirs.h"
 #define _(STRING) gettext(STRING)
 
 
 int main(int argc, char **argv) {
     // locale stuff
     setlocale(LC_ALL, "");
-    bindtextdomain("upm", "../locale"); // путь относительно проекта
+    bindtextdomain("upm", "../locale"); // TODO: change it to /usr/share/locale/ when the move script will work
     textdomain("upm");
 
     const int init_res = init_dirs();

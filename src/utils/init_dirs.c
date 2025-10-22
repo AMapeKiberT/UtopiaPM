@@ -10,7 +10,6 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#include <sys/types.h>
 #include <linux/limits.h>
 
 // If error returns null pointer.
@@ -62,12 +61,12 @@ int init_dirs() {
 
     if (!check_for_existence(path1)) {
         if (create_directory(path1) == -1) {
-            printf(_("Couldn't create folder.\n"));
+            printf(_("ERR_CREATE_BIN_FOLDER\n"));
         }
     }
     if (!check_for_existence(path2)) {
         if (create_directory(path1) == -1) {
-            printf(_("Couldn't create folder.\n"));
+            printf(_("ERR_CREATE_CACHE_FOLDER\n"));
         }
     }
     free((char*)username);

@@ -6,9 +6,10 @@
 #include <stdlib.h>
 #include <linux/limits.h>
 
-#include "../init_dirs.h"
+#include "../../utils/init_dirs.h"
+#include "test_dirs.h"
 
-int main() {
+int test_dirs() {
     const int result = init_dirs();
     char * homeEnv = getenv("HOME");
     if (result == 2) {
@@ -35,5 +36,7 @@ int main() {
         printf("OK. ~/.cache exists.\n");
     } else {
         printf("Error: ~/.cache does not exist.\n");
+        return 1;
     }
+    return 0;
 }

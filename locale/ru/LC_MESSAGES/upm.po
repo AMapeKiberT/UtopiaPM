@@ -15,6 +15,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Couldn't create folder.\n"
-msgstr "Не удалось создать папку.\n"
+msgid "ERR_CREATE_BIN_FOLDER\n"
+msgstr "Не удалось создать папку ~/.bin\n"
 
+msgid "ERR_CREATE_CACHE_FOLDER\n"
+msgstr "Не удалось создать папку ~/.cache\n"
