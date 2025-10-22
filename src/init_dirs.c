@@ -59,7 +59,7 @@ int init_dirs() {
     char path1[PATH_MAX];
     char path2[PATH_MAX];
 
-    snprintf(path1, sizeof(path1), "%s/.bin/asd/s", homeEnv);
+    snprintf(path1, sizeof(path1), "%s/.bin", homeEnv);
     snprintf(path2, sizeof(path2), "%s/.cache", homeEnv);
 
     if (!check_for_existence(path1)) {
