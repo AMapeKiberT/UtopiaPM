@@ -17,3 +17,7 @@ enable_testing()
 
 
 add_test(NAME upm_tests COMMAND upm_tests)
+
+install(TARGETS upm DESTINATION bin)
+install(DIRECTORY locale/ DESTINATION share)
+install(DIRECTORY DESTINATION /etc/upm)
