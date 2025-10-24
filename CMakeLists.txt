@@ -10,6 +10,10 @@ add_executable(
         src/main.c
         src/utils/init_dirs.c
         src/utils/init_dirs.h
+        src/utils/args.c
+        src/utils/args.h
+        src/utils/locales.c
+        src/utils/locales.h
 )
 
 target_link_libraries(upm ${CURL_LIBRARIES})
@@ -34,6 +38,6 @@ add_custom_target(prepare_locales
 
 add_dependencies(upm prepare_locales)
 
-install(TARGETS upm DESTINATION bin)
-install(DIRECTORY locale/ DESTINATION share)
+install(TARGETS upm DESTINATION /bin)
+install(DIRECTORY locale/ DESTINATION /usr/share/locale)
 install(DIRECTORY DESTINATION /etc/upm)

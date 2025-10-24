@@ -20,3 +20,6 @@ msgstr "Не удалось создать папку ~/.bin\n"
 
 msgid "ERR_CREATE_CACHE_FOLDER\n"
 msgstr "Не удалось создать папку ~/.cache\n"
+
+msgid "ERR_UNKNOWN_OPT\n"
+msgstr "\x1b[1;31mОшибка:\x1b[39m неизвестный параметр -%c\x1b[0m\n"
