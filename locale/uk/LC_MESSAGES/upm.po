@@ -1,0 +1,25 @@
+# ukrainian translation for upm
+# copyright (c) 2025 amapekibert
+# this file is distributed under the same license as upm
+
+msgid ""
+msgstr ""
+"Project-Id-Version: upm 1.0\n"
+"Report-Msgid-Bugs-To: amapekibert\n"
+"POT-Creation-Date: 2025-11-8 00:00+0000\n"
+"PO-Revision-Date: 2025-11-8 00:00+0000\n"
+"Last-Translator: amapekibert amapekibert@duck.com\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ERR_CREATE_BIN_FOLDER\n"
+msgstr "Не вдалося створити папку ~/.bin\n"
+
+msgid "ERR_CREATE_CACHE_FOLDER\n"
+msgstr "Не вдалося створити папку ~/.cache\n"
+
+msgid "ERR_UNKNOWN_OPT\n"
+msgstr "\x1b[1;31mПомилка:\x1b[39m невідомий параметр -%c\x1b[0m\n"

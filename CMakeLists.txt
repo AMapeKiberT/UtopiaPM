@@ -3,7 +3,11 @@ project(upm C)
 
 set(CMAKE_C_STANDARD 23)
 
+find_package(PkgConfig REQUIRED)
 find_package(CURL REQUIRED)
+find_package(LibArchive REQUIRED)
+pkg_check_modules(GPGME REQUIRED gpgme)
+pkg_check_modules(GCRYPT REQUIRED libgcrypt)
 
 add_executable(
         upm
@@ -14,9 +18,18 @@ add_executable(
         src/utils/args.h
         src/utils/locales.c
         src/utils/locales.h
+        src/archive/decompress.c
+        src/archive/decompress.h
+        src/download/download.c
+        src/download/download.h
+        src/install/install.c
+        src/install/install.h
+        src/verification/verification.c
+        src/verification/verification.h
 )
 
-target_link_libraries(upm ${CURL_LIBRARIES})
+target_include_directories(upm PRIVATE ${GPGME_INCLUDE_DIRS} ${GCRYPT_INCLUDE_DIRS})
+target_link_libraries(upm ${CURL_LIBRARIES} LibArchive::LibArchive ${GCRYPT_LIBRARIES} ${GPGME_LIBRARIES})
 
 enable_testing()
 
@@ -26,7 +39,15 @@ add_executable(
         src/utils/init_dirs.c
         src/utils/init_dirs.h
         src/tests/test.c
-        src/tests/dirs/test_dirs.h)
+        src/tests/dirs/test_dirs.h
+        src/archive/decompress.c
+        src/archive/decompress.h
+        src/download/download.c
+        src/download/download.h
+        src/install/install.c
+        src/install/install.h
+        src/verification/verification.c
+        src/verification/verification.h)
 
 add_test(NAME upm_tests COMMAND upm_tests)
 
