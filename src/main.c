@@ -36,7 +36,7 @@ int main(const int argc, char *argv[]) {
         } else {
             printf("\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n");
         }
-        //install_func();
+        install_func(&args);
         // TODO: insert the actual install function (self-explanatory)
     }
 
@@ -57,12 +57,6 @@ int main(const int argc, char *argv[]) {
     if (args.query) {
         // query_func()
         // okay you get it
-    }
-    if (args.install && args.remove) {
-        // install_func()
-        // remove_func()
-        // So okay, amapekibert asked for this. I do not really know why
-        // fine
     }
 
     free(args.packages);

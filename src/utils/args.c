@@ -21,8 +21,8 @@ Args create_args() {
         .count = false,
         .info = false,
         .version = false,
-        .packages = nullptr,
-        .packages_count = false
+        .packages = NULL,
+        .packages_count = 0
     };
     return args;
 }

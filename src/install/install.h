@@ -5,6 +5,9 @@
 #ifndef UPM_INSTALL_H
 #define UPM_INSTALL_H
 
-int install_func();
+#include "../utils/args.h"
+
+
+int install_func(Args* args);
 
 #endif //UPM_INSTALL_H

@@ -8,6 +8,7 @@ find_package(CURL REQUIRED)
 find_package(LibArchive REQUIRED)
 pkg_check_modules(GPGME REQUIRED gpgme)
 pkg_check_modules(GCRYPT REQUIRED libgcrypt)
+pkg_check_modules(YYJSON REQUIRED yyjson)
 
 add_executable(
         upm
@@ -26,10 +27,14 @@ add_executable(
         src/install/install.h
         src/verification/verification.c
         src/verification/verification.h
+        src/json/parse_ubuild.c
+        src/json/parse_ubuild.h
+        src/json/serialize.c
+        src/json/serialize.h
 )
 
-target_include_directories(upm PRIVATE ${GPGME_INCLUDE_DIRS} ${GCRYPT_INCLUDE_DIRS})
-target_link_libraries(upm ${CURL_LIBRARIES} LibArchive::LibArchive ${GCRYPT_LIBRARIES} ${GPGME_LIBRARIES})
+target_include_directories(upm PRIVATE ${GPGME_INCLUDE_DIRS} ${GCRYPT_INCLUDE_DIRS} ${YYJSON_INCLUDE_DIRS})
+target_link_libraries(upm ${CURL_LIBRARIES} LibArchive::LibArchive ${GCRYPT_LIBRARIES} ${GPGME_LIBRARIES} ${YYJSON_LIBRARIES})
 
 enable_testing()
 
@@ -47,7 +52,11 @@ add_executable(
         src/install/install.c
         src/install/install.h
         src/verification/verification.c
-        src/verification/verification.h)
+        src/verification/verification.h
+        src/json/parse_ubuild.c
+        src/json/parse_ubuild.h
+        src/json/serialize.c
+        src/json/serialize.h)
 
 add_test(NAME upm_tests COMMAND upm_tests)
 
