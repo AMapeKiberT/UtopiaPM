@@ -2,12 +2,6 @@
 // Created by amapekibert on 11/8/25.
 //
 
-
-//
-// Created by amapekibert on 11/8/25.
-//
-
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -38,7 +32,7 @@ static bool ends_with(const char* str, const char* suffix) {
 
 static char* get_absolute_path(const char* path) {
     char* abs_path = realpath(path, NULL);
-    if (abs_path == NULL) {
+    if (!abs_path) {
         abs_path = malloc(PATH_MAX);
         if (abs_path != NULL) {
             if (getcwd(abs_path, PATH_MAX) != NULL) {
@@ -52,7 +46,7 @@ static char* get_absolute_path(const char* path) {
 
 static char* get_extension(const char* path) {
     const char* dot = strrchr(path, '.');
-    if (dot == NULL) {
+    if (!dot) {
         return strdup("");
     }
     return strdup(dot);

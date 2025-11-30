@@ -17,6 +17,7 @@ typedef struct {
     bool count; // -c (query modifier)
     bool info; // -i (query modifier)
     bool version; // -v, --version
+    bool help;
     char ** packages;
     int packages_count;
 } Args;

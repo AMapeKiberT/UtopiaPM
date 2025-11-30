@@ -25,14 +25,14 @@ int main(const int argc, char *argv[]) {
     if (args.install) {
         int gpg_result = verify_gpg("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.asc");
         if (gpg_result == 0) {
-            printf(_("\x1b[1;37mSignature is valid\x1b[0m"));
+            printf(_("\x1b[1;37mSignature is valid\x1b[0m\n"));
         } else {
             printf(_("\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m\n"));
         }
 
         int hash_result = verify_hash("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.blake2b512");
         if (hash_result == 0) {
-            printf(_("\x1b[1;37mHash is valid\x1b[0m"));
+            printf(_("\x1b[1;37mHash is valid\x1b[0m\n"));
         } else {
             printf(_("\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n"));
         }
