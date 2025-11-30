@@ -25,16 +25,16 @@ int main(const int argc, char *argv[]) {
     if (args.install) {
         int gpg_result = verify_gpg("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.asc");
         if (gpg_result == 0) {
-            printf("Signature is valid");
+            printf(_("\x1b[1;37mSignature is valid\x1b[0m"));
         } else {
-            printf("\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m\n");
+            printf(_("\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m\n"));
         }
 
         int hash_result = verify_hash("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.blake2b512");
         if (hash_result == 0) {
-            printf("Hash is valid");
+            printf(_("\x1b[1;37mHash is valid\x1b[0m"));
         } else {
-            printf("\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n");
+            printf(_("\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n"));
         }
         install_func(&args);
         // TODO: insert the actual install function (self-explanatory)

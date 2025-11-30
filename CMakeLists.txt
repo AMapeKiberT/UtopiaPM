@@ -58,6 +58,9 @@ add_executable(
         src/json/serialize.c
         src/json/serialize.h)
 
+target_include_directories(upm_tests PRIVATE ${GPGME_INCLUDE_DIRS} ${GCRYPT_INCLUDE_DIRS} ${YYJSON_INCLUDE_DIRS})
+target_link_libraries(upm_tests ${CURL_LIBRARIES} LibArchive::LibArchive ${GCRYPT_LIBRARIES} ${GPGME_LIBRARIES} ${YYJSON_LIBRARIES})
+
 add_test(NAME upm_tests COMMAND upm_tests)
 
 add_custom_target(prepare_locales

@@ -15,11 +15,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "ERR_CREATE_BIN_FOLDER\n"
-msgstr "Не вдалося створити папку ~/.bin\n"
+#: main.c:28
+#, c-format
+msgid "\x1b[1;37mSignature is valid\x1b[0m"
+msgstr "\x1b[1;37mПідпис дійсний\x1b[0m"
 
-msgid "ERR_CREATE_CACHE_FOLDER\n"
-msgstr "Не вдалося створити папку ~/.cache\n"
+#: main.c:30
+#, c-format
+msgid "\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m\n"
+msgstr "\x1b[1;31mПомилка: \x1b[39;1mПідпис недійсний\x1b[0m\n"
 
-msgid "ERR_UNKNOWN_OPT\n"
-msgstr "\x1b[1;31mПомилка:\x1b[39m невідомий параметр -%c\x1b[0m\n"
+#: main.c:35
+#, c-format
+msgid "\x1b[1;37mHash is valid\x1b[0m"
+msgstr "\x1b[1;37mХеш дійсний\x1b[0m"
+
+#: main.c:37
+#, c-format
+msgid "\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n"
+msgstr "\x1b[1;31mПомилка: \x1b[39;1mХеш недійсний\x1b[0m\n"

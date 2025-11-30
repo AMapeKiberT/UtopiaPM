@@ -13,14 +13,13 @@ ParseResult parse_ubuild(const char* pkgPath) {
     result.status = -1;
     ubuild_init(&result.ubuild);
 
-    // Формируем путь к файлу
     char* filepath = malloc(strlen(pkgPath) + 20);
     sprintf(filepath, "%s/ubuild.json", pkgPath);
 
     FILE* is = fopen(filepath, "r");
     free(filepath);
 
-    if (is == NULL) {
+    if (!is) {
         fprintf(stderr, "\x1b[31;1mError: \x1b[39mCan't open ubuild.json\x1b[0m\n");
         return result;
     }

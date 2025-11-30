@@ -73,7 +73,7 @@ int parse_args(const int argc, char** argv, Args * args) {
                     case 'v': args->version = true; break;
                     default:
                         errs++;
-                        char * err_format = get_locale_fmt("ERR_UNKNOWN_OPT\n", arg[j]);
+                        char * err_format = get_locale_fmt("\x1b[1;31mError:\x1b[39m unknown option -%c\x1b[0m\n", arg[j]);
                         fprintf(stderr, "%s", err_format);
                         free(err_format);
                         break;
