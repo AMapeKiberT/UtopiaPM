@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../utils/locales.h"
 
 ParseResult parse_ubuild(const char* pkgPath) {
     ParseResult result;
@@ -20,7 +21,7 @@ ParseResult parse_ubuild(const char* pkgPath) {
     free(filepath);
 
     if (!is) {
-        fprintf(stderr, "\x1b[31;1mError: \x1b[39mCan't open ubuild.json\x1b[0m\n");
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Can't open ubuild.json\n"));;
         return result;
     }
 

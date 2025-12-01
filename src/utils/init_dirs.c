@@ -61,12 +61,13 @@ int init_dirs() {
 
     if (!check_for_existence(path1)) {
         if (create_directory(path1) == -1) {
-            printf(_("Failed to create directory ~/.bin\n"));
+            printf("\x1b[1;31m%s\x1b[0m\n\n", _("Error: failed to create directory ~/.bin"));
         }
     }
     if (!check_for_existence(path2)) {
         if (create_directory(path1) == -1) {
-            printf(_("Failed to create directory ~/.cache\n"));
+            printf("\x1b[1;31m%s\x1b[0m\n\n", _("Error: failed to create directory ~/.cache\n"));
+
         }
     }
     free((char*)username);

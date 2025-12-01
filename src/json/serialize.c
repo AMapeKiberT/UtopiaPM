@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../utils/locales.h"
 
 static char* safe_strdup(const char* str) {
     if (!str) {
@@ -109,7 +110,7 @@ int serialize_ubuild(const char* json_string, size_t json_len, Ubuild* out_ubuil
 
     yyjson_doc* document = yyjson_read(json_string, json_len, 0);
     if (!document) {
-        fprintf(stderr, "Error: Failed to parse JSON\n");
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to parse JSON"));;
         return -1;
     }
 

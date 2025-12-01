@@ -12,6 +12,7 @@
 #include "../archive/decompress.h"
 #include "../json/parse_ubuild.h"
 #include "../utils/args.h"
+#include "../utils/locales.h"
 
 static char* get_filename(const char* path) {
     const char* last_slash = strrchr(path, '/');
@@ -53,11 +54,13 @@ static char* get_extension(const char* path) {
 }
 
 bool print_pre_install_info(const Ubuild* ubuild_array, size_t count) {
-    printf("\x1b[1mPackages (%zu)\x1b[0m\n", count);
+    printf("\x1b[1;32m");
+    printf(_("Packages (%zu)"), count);
+    printf("\x1b[0m\n");
     for (size_t i = 0; i < count; i++) {
         printf("%s/%s\n", ubuild_array[i].repository, ubuild_array[i].name);
     }
-    printf("\nProceed? [Y/n] \x1b[0m");
+    printf("%s \x1b[0m", _("Proceed? [Y/n]"));
     fflush(stdout);
 
     char answer[256];
@@ -83,47 +86,55 @@ bool print_pre_install_info(const Ubuild* ubuild_array, size_t count) {
 
 int perform_install(const char** install_cmds, size_t cmd_count, const char* dest) {
     char* current_dir = getcwd(NULL, 0);
-    printf("\x1b[1m-> Performing install...\x1b[0m\n");
-    printf("\x1b[1m-> Changing directory to %s...\x1b[0m\n", dest);
+    printf("\x1b[1;32m%s\x1b[0m\n", _("-> Performing install..."));
+    printf("\x1b[1;32m");
+    printf(_("-> Changing directory to %s..."), dest);
+    printf("\x1b[0m\n");
     if (chdir(dest) != 0) {
-        fprintf(stderr, "\x1b[31;1m==> Error: \x1b[39mFailed to change directory to %s\x1b[0m\n", dest);
+        fprintf(stderr, "\x1b[31;1m");
+        printf(_("Error: Failed to change directory to %s"), dest);
+        printf("\x1b[0m\n");
         free(current_dir);
         return 1;
     }
     for (size_t i = 0; i < cmd_count; i++) {
         int result = system(install_cmds[i]);
         if (result != 0) {
-            fprintf(stderr, "\x1b[31;1mError: \x1b[39mFailed to execute command\x1b[0m\n");
+            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to execute command"));
             return 1;
         }
     }
     if (chdir(current_dir) != 0) {
-        fprintf(stderr, "\x1b[31;1mError: \x1b[39mFailed to change to original directory\x1b[0m\n");
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to change to original directory"));
         return 1;
     }
-    printf("\x1b[1m-> Package installed successfully!\x1b[0m\n");
+    printf("\x1b[1;32m%s\x1b[0m\n", _("-> Package installed successfully!"));
     free(current_dir);
     return 0;
 }
 
 int perform_build(const char** build_cmds, size_t cmd_count, const char* dest) {
     char* current_dir = getcwd(NULL, 0);
-    printf("\x1b[1m-> Performing build...\x1b[0m\n");
-    printf("\x1b[1m-> Changing directory to %s...\x1b[0m\n", dest);
+    printf("\x1b[1;32m%s\x1b[0m\n", _("-> Performing build..."));
+    printf("\x1b[1;32m");
+    printf(_("-> Changing directory to %s..."), dest);
+    printf("\x1b[0m\n");
     if (chdir(dest) != 0) {
-        fprintf(stderr, "\x1b[31;1m==> Error: \x1b[39mFailed to change directory to %s\x1b[0m\n", dest);
+        fprintf(stderr, "\x1b[31;1m");
+        printf(_("==> Error: Failed to change directory to %s"), dest);
+        printf("\x1b[0m\n");
         free(current_dir);
         return 1;
     }
     for (size_t i = 0; i < cmd_count; i++) {
         int result = system(build_cmds[i]);
         if (result != 0) {
-            fprintf(stderr, "\x1b[31;1mError: \x1b[39mFailed to execute command\x1b[0m\n");
+            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to execute command"));
             return 1;
         }
     }
     if (chdir(current_dir) != 0) {
-        fprintf(stderr, "\x1b[31;1mError: \x1b[39mFailed to change to original directory\x1b[0m\n");
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to change to original directory"));
         return 1;
     }
     free(current_dir);
@@ -132,7 +143,7 @@ int perform_build(const char** build_cmds, size_t cmd_count, const char* dest) {
 
 int install_func(Args* args) {
     if (args->packages_count < 1) {
-        fprintf(stderr, "\x1b[1mNo work to do.\x1b[0m\n");
+        fprintf(stderr, "\x1b[1;33m%s\x1b[0m\n", _("No work to do."));
     }
     for (int pkg_idx = 0; pkg_idx < args->packages_count; pkg_idx++) {
         const char* package = args->packages[pkg_idx];
@@ -144,7 +155,7 @@ int install_func(Args* args) {
             char* absolute_path = get_absolute_path(package);
             const char* username_c = getenv("USER");
             if (username_c == NULL) {
-                fprintf(stderr, "\x1b[31;1mError: \x1b[39mFailed to get username.\x1b[0m\n");
+                fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to get username."));
             }
 
             char* filename = get_filename(absolute_path);

@@ -1,3 +1,7 @@
+//
+// Created by amapekibert
+//
+
 #include <stdlib.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -16,6 +20,7 @@ int main(const int argc, char *argv[]) {
     init_locales();
     const int init_res = init_dirs();
     if (init_res != 0) return init_res;
+
     Args args = create_args();
     const int parse_res = parse_args(argc, argv, &args);
     if (parse_res != 0) return parse_res;
@@ -25,17 +30,18 @@ int main(const int argc, char *argv[]) {
     if (args.install) {
         int gpg_result = verify_gpg("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.asc");
         if (gpg_result == 0) {
-            printf(_("\x1b[1;37mSignature is valid\x1b[0m\n"));
+            printf("\x1b[1;37m%s\x1b[0m\n", _("Signature is valid"));
         } else {
-            printf(_("\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m\n"));
+            printf("\x1b[1;31m%s\x1b[0m\n", _("Error: Signature isn't valid"));
         }
 
         int hash_result = verify_hash("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.blake2b512");
         if (hash_result == 0) {
-            printf(_("\x1b[1;37mHash is valid\x1b[0m\n"));
+            printf("\x1b[1;37m%s\x1b[0m\n", _("Hash is valid"));
         } else {
-            printf(_("\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n"));
+            printf("\x1b[1;31m%s\x1b[0m\n", _("Error: Hash isn't valid"));
         }
+
         install_func(&args);
         // TODO: insert the actual install function (self-explanatory)
     }

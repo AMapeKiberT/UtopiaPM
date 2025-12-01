@@ -7,15 +7,18 @@
 #include <curl/curl.h>
 #include <unistd.h>
 #include <pwd.h>
+#include <string.h>
 
-static char downloaded_file[4096];
-static char archive_name[4096];
+#include "../utils/locales.h"  // ← обов'язково для _()
+
+static char downloaded_file[4096] = {0};
+static char archive_name[4096] = {0};
 
 int downloading() {
     CURL *curl = curl_easy_init();
 
     if (!curl) {
-        fprintf(stderr, "Failed to initialize CURL\n");
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Failed to initialize CURL"));
         return -1;
     }
 
@@ -34,7 +37,7 @@ int downloading() {
         if (pw) {
             home_dir = pw->pw_dir;
         } else {
-            fprintf(stderr, "Could not determine home directory\n");
+            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Could not determine home directory"));
             curl_easy_cleanup(curl);
             return -1;
         }
@@ -49,7 +52,6 @@ int downloading() {
     snprintf(url, sizeof(url), "%s/%s/os/%s/%s", site, repo, arch, filename);
     snprintf(cache_dir, sizeof(cache_dir), "%s/.var/cache/upm/pkg/", home_dir);
 
-
     snprintf(downloaded_file, sizeof(downloaded_file), "%s%s",
              cache_dir, filename);
     snprintf(archive_name, sizeof(archive_name), "%s-%s",
@@ -63,18 +65,21 @@ int downloading() {
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, file);
         curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
 
+        printf("\x1b[1;34m-> %s\x1b[0m %s\n", _("Downloading:"), filename);
+
         CURLcode res = curl_easy_perform(curl);
 
         if (res == CURLE_OK) {
-            printf("File downloaded successfully to: %s\n", downloaded_file);
+            printf("\x1b[1;32m-> %s\x1b[0m %s\n", _("File downloaded successfully to:"), downloaded_file);
         } else {
-            fprintf(stderr, "Download failed: %s\n", curl_easy_strerror(res));
+            fprintf(stderr, "\x1b[31;1m%s\x1b[0m %s\n",
+                    _("Download failed:"), curl_easy_strerror(res));
             downloaded_file[0] = '\0';
         }
 
         fclose(file);
     } else {
-        fprintf(stderr, "Failed to open file: %s\n", downloaded_file);
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m %s\n", _("Failed to open file:"), downloaded_file);
         downloaded_file[0] = '\0';
     }
 
@@ -84,9 +89,9 @@ int downloading() {
 }
 
 const char* getDownloadedFile() {
-    return downloaded_file;
+    return downloaded_file[0] ? downloaded_file : NULL;
 }
 
 const char* getArchiveName() {
-    return archive_name;
+    return archive_name[0] ? archive_name : NULL;
 }

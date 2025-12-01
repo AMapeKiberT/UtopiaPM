@@ -10,14 +10,16 @@
 #include <string.h>
 #include <sys/stat.h>
 
+#include "../utils/locales.h"
+
 int decompress(const char *archive_path, const char *archive_name, const char *destination)
-    {
+{
     if (archive_path == NULL) {
-        fprintf(stderr, "No downloaded file found\n");
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("No downloaded file found"));
         return 1;
     }
 
-    printf("\x1b[1m-> Extracting package...\n");
+    printf("\x1b[1;34m-> %s\x1b[0m\n", _("Extracting package..."));
 
     mkdir(destination, 0755);
     const char *target_dir = destination;
@@ -29,9 +31,9 @@ int decompress(const char *archive_path, const char *archive_name, const char *d
     archive_read_support_format_all(a);
     int r = archive_read_open_filename(a, archive_path, 10240);
     if (r != ARCHIVE_OK) {
-        fprintf(stderr, "\x1b[31;1mError: \x1b[39mFailed to open archive: %s\x1b[0m\n", archive_error_string(a));
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m %s\n",
+                _("Failed to open archive:"), archive_error_string(a));
         archive_read_free(a);
-        archive_read_close(a);
         return 1;
     }
 
@@ -40,7 +42,6 @@ int decompress(const char *archive_path, const char *archive_name, const char *d
 
         char *full_output_path = NULL;
         asprintf(&full_output_path, "%s/%s", target_dir, current_file);
-
 
         char dir_path[4096];
         strncpy(dir_path, full_output_path, sizeof(dir_path) - 1);
@@ -64,8 +65,9 @@ int decompress(const char *archive_path, const char *archive_name, const char *d
 
         r = archive_read_extract(a, entry, ARCHIVE_EXTRACT_TIME);
         if (r != ARCHIVE_OK) {
-            //std::cerr << "\x1b[33;1mWarning: \x1b[39mFailed to extract " << current_file << ": " << archive_error_string(a) << "\x1b[0m" << std::endl;
             // ADD LOGGING
+            // fprintf(stderr, "\x1b[33;1m%s\x1b[0m %s: %s\n",
+            //         _("Warning: Failed to extract"), current_file, archive_error_string(a));
         }
 
         free(full_output_path);
@@ -73,6 +75,6 @@ int decompress(const char *archive_path, const char *archive_name, const char *d
 
     archive_read_close(a);
     archive_read_free(a);
-    printf("\x1b[1m-> Extracted successfully to %s\x1b[0m\n", target_dir);
+    printf("\x1b[1;32m-> %s\x1b[0m %s\n", _("Extracted successfully to:"), target_dir);
     return 0;
 }

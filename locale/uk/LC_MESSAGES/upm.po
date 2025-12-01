@@ -15,22 +15,176 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: main.c:28
+#: main.c
 #, c-format
-msgid "\x1b[1;37mSignature is valid\x1b[0m\n"
-msgstr "\x1b[1;37mПідпис дійсний\x1b[0m\n"
+msgid "Signature is valid"
+msgstr "Підпис дійсний"
 
-#: main.c:30
-#, c-format
-msgid "\x1b[1;31mError: \x1b[39;1mSignature isn't valid\x1b[0m\n"
-msgstr "\x1b[1;31mПомилка: \x1b[39;1mПідпис недійсний\x1b[0m\n"
+msgid "Error: Signature isn't valid"
+msgstr "Помилка: Підпис недійсний"
 
-#: main.c:35
-#, c-format
-msgid "\x1b[1;37mHash is valid\x1b[0m\n"
-msgstr "\x1b[1;37mХеш дійсний\x1b[0m\n"
+msgid "Hash is valid"
+msgstr "Хеш дійсний"
 
-#: main.c:37
+msgid "Error: Hash isn't valid"
+msgstr "Помилка: Хеш недійсний"
+
+#: src/verification/verification.c
 #, c-format
-msgid "\x1b[1;31mError: \x1b[39;1mHash isn't valid\x1b[0m\n"
-msgstr "\x1b[1;31mПомилка: \x1b[39;1mХеш недійсний\x1b[0m\n"
+msgid "Error: Cannot open signature file"
+msgstr "Помилка: Не вдалося відкрити файл підпису"
+
+msgid "Error: Cannot open original file"
+msgstr "Помилка: Не вдалося відкрити оригінальний файл"
+
+msgid "Cannot open file for hash verification"
+msgstr "Не вдалося відкрити файл для перевірки хешу"
+
+#: src/utils/args.c
+#, c-format
+msgid "Usage:"
+msgstr "Використання:"
+
+msgid "upm [install/remove/query] [options] <packages>"
+msgstr "upm [install/remove/query] [опції] <пакети>"
+
+msgid "Install a package"
+msgstr "Встановити пакет"
+
+msgid "Uninstall a package"
+msgstr "Видалити пакет"
+
+msgid "Update local repository"
+msgstr "Оновити локальний репозиторій"
+
+msgid "Perform a system upgrade"
+msgstr "Виконати оновлення системи"
+
+msgid "Query a package installed"
+msgstr "Запитати встановлений пакет"
+
+msgid "Only used with -Q; Query the repository instead"
+msgstr "Тільки з -Q; Шукати в репозиторії замість встановлених"
+
+msgid "Only used with -Q; Count packages"
+msgstr "Тільки з -Q; Підрахувати кількість пакетів"
+
+msgid "Only used with -Q; Show package info"
+msgstr "Тільки з -Q; Показати інформацію про пакет"
+
+msgid "Only used with -R; Remove with dependencies"
+msgstr "Тільки з -R; Видалити разом із залежностями"
+
+msgid "Only used with -R; Ignore dependencies"
+msgstr "Тільки з -R; Ігнорувати залежності"
+
+msgid "Print this help message."
+msgstr "Показати цю довідку."
+
+msgid "Error: unknown option -%c"
+msgstr "Помилка: невідома опція -%c"
+
+msgid "Error: bad arguments"
+msgstr "Помилка: неправильні аргументи"
+
+msgid "Prohibited combinations:"
+msgstr "Заборонені комбінації:"
+
+msgid "Use help or -h for more information"
+msgstr "Використовуйте --help або -h для детальнішої інформації"
+
+#: src/utils/init_dirs.c
+#, c-format
+msgid "Error: failed to create directory ~/.bin"
+msgstr "Помилка: не вдалося створити каталог ~/.bin"
+
+msgid "Error: failed to create directory ~/.cache\n"
+msgstr "Помилка: не вдалося створити директорію ~/.cache\n"
+
+#: src/tests/test.c
+#, c-format
+msgid "==> Testing Directories...\n"
+msgstr "==> Тестування каталогів...\n"
+
+msgid "==> Failed testing directories.\n"
+msgstr "==> Не вдалося перевірити каталоги.\n"
+
+msgid "==> Done testing directories...\n"
+msgstr "==> Тестування каталогів завершено...\n"
+
+#: src/json/parse_ubuild.c:24
+#, c-format
+msgid "Error: Can't open ubuild.json\n"
+msgstr "Помилка: Не вдається відкрити ubuild.json\n"
+
+#: src/json/serialize.c:113
+#, c-format
+msgid "Error: Failed to parse JSON"
+msgstr "Помилка: Не вдалося розпарсити JSON"
+
+msgid "Error: Failed to change directory to %s"
+msgstr "Помилка: Не вдалося перейти в директорію %s"
+
+msgid "Error: Failed to execute command"
+msgstr "Помилка: Не вдалося виконати команду"
+
+msgid "Error: Failed to change to original directory"
+msgstr "Помилка: Не вдалося повернутися до початкової директорії"
+
+msgid "Error: Failed to get username."
+msgstr "Помилка: Не вдалося отримати ім'я користувача."
+
+msgid "Packages (%zu)"
+msgstr "Пакети (%zu)"
+
+msgid "Proceed? [Y/n]"
+msgstr "Продовжити? [Т/н]"
+
+msgid "-> Performing install..."
+msgstr "-> Виконується встановлення..."
+
+msgid "-> Changing directory to %s..."
+msgstr "-> Перехід у директорію %s..."
+
+msgid "-> Package installed successfully!"
+msgstr "-> Пакет успішно встановлено!"
+
+msgid "-> Performing build..."
+msgstr "-> Виконується збірка..."
+
+msgid "No work to do."
+msgstr "Немає що робити."
+
+#: src/download/download.c
+#, c-format
+msgid "Failed to initialize CURL"
+msgstr "Не вдалося ініціалізувати CURL"
+
+msgid "Could not determine home directory"
+msgstr "Не вдалося визначити домашню директорію"
+
+msgid "Downloading:"
+msgstr "Завантаження:"
+
+msgid "File downloaded successfully to:"
+msgstr "Файл успішно завантажено в:"
+
+msgid "Download failed:"
+msgstr "Помилка завантаження:"
+
+msgid "Failed to open file:"
+msgstr "Не вдалося відкрити файл:"
+
+#: src/decompress/decompress.c
+#, c-format
+msgid "No downloaded file found"
+msgstr "Завантажений файл не знайдено"
+
+msgid "Extracting package..."
+msgstr "Розпаковка пакета..."
+
+msgid "Failed to open archive:"
+msgstr "Не вдалося відкрити архів:"
+
+msgid "Extracted successfully to:"
+msgstr "Успішно розпаковано в:"

@@ -1,14 +1,14 @@
 #include <stdio.h>
-
 #include "dirs/test_dirs.h"
+#include "../utils/locales.h"        // ← обов'язково додай цей include!
 
 int main() {
-    printf("==> Testing Directories...\n");
+    printf("%s", _("==> Testing Directories...\n"));
     const int test_res = test_dirs();
     if (test_res != 0) {
-        printf("==> Failed testing directories.\n");
+        printf("%s", _("==> Failed testing directories.\n"));
         return test_res;
     }
-    printf("==> Done testing directories...\n");
+    printf("%s", _("==> Done testing directories...\n"));
     return 0;
 }

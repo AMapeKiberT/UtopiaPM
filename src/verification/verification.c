@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+#include "../utils/locales.h"  // обов'язково для _()
+
 int verify_gpg(const char *original_file, const char *asc_file) {
     gpgme_ctx_t ctx;
     gpgme_data_t sig, file;
@@ -26,14 +28,14 @@ int verify_gpg(const char *original_file, const char *asc_file) {
     // Open signature file by file descriptor:
     int sigfd = open(asc_file, O_RDONLY);
     if (sigfd == -1) {
-        printf("\x1b[1;31mError: \x1b[39;1mCannot open signature file\x1b[0m\n");
+        fprintf(stderr, "\x1b[1;31m%s\x1b[0m\n", _("Error: Cannot open signature file"));
         return 1;
     }
     gpgme_data_new_from_fd(&sig, sigfd);
 
     int filefd = open(original_file, O_RDONLY);
     if (filefd == -1) {
-        printf("\x1b[1;31mError: \x1b[39;1mCannot open original file\x1b[0m\n");
+        fprintf(stderr, "\x1b[1;31m%s\x1b[0m\n", _("Error: Cannot open original file"));
         close(sigfd);
         return 1;
     }
@@ -70,7 +72,7 @@ int verify_hash(const char *original_file, const char *hash_file) {
     FILE *in = fopen(original_file, "rb");
     if (in == NULL) {
         gcry_md_close(hd);
-        perror("Cannot open file");
+        fprintf(stderr, "\x1b[1;31m%s\x1b[0m\n", _("Cannot open file for hash verification"));
         return -1;
     }
 

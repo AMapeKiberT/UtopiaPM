@@ -28,25 +28,38 @@ Args create_args() {
 }
 
 void print_usage() {
-    fprintf(stderr, "\x1b[36;1mUsage:\x1b[0m\n");
-    fprintf(stderr, "\x1b[1mupm [install/remove/query] [options] <packages>\n\n");
+    fprintf(stderr, "\x1b[36;1m%s\x1b[0m\n", _("Usage:"));
+    fprintf(stderr, "\x1b[1m%s\x1b[0m\n\n", _("upm [install/remove/query] [options] <packages>"));
 }
 
 void print_help() {
     print_usage();
     fprintf(stderr,
-        "\x1b[1m"
-        "\t-S/-I/install/add\t\x1b[36mInstall a package\x1b[39m\n"
-        "\t-R/-d/remove/delete\t\x1b[36mUninstall a package\x1b[39m\n"
-        "\t-y/update\t\t\x1b[36mUpdate local repository\x1b[39m\n"
-        "\t-u/upgrade\t\t\x1b[36mPerform a system upgrade\x1b[39m\n"
-        "\t-Q/query\t\t\x1b[36mQuery a package installed\x1b[39m\n"
-        "\t-s\t\t\t\x1b[36mOnly used with -Q; Query the repository instead\x1b[39m\n"
-        "\t-c\t\t\t\x1b[36mOnly used with -Q; Count packages\x1b[39m\n"
-        "\t-i\t\t\t\x1b[36mOnly used with -Q; Show package info\x1b[39m\n"
-        "\t-w\t\t\t\x1b[36mOnly used with -R; Remove with dependencies\x1b[39m\n"
-        "\t-f\t\t\t\x1b[36mOnly used with -R; Ignore dependencies\x1b[39m\n"
-        "\t-h/help\t\t\t\x1b[36mPrint this help message.\x1b[0m\n");
+        "\x1b[1m"                  // жирний текст для заголовків
+        "\t-S/-I/install/add\t\x1b[36m%s\x1b[39m\n"    // Install a package
+        "\t-R/-d/remove/delete\t\x1b[36m%s\x1b[39m\n"  // Uninstall a package
+        "\t-y/update\t\t\x1b[36m%s\x1b[39m\n"          // Update local repository
+        "\t-u/upgrade\t\t\x1b[36m%s\x1b[39m\n"          // Perform a system upgrade
+        "\t-Q/query\t\t\x1b[36m%s\x1b[39m\n"            // Query a package installed
+        "\t-s\t\t\t\x1b[36m%s\x1b[39m\n"                // Only used with -Q; Query the repository instead
+        "\t-c\t\t\t\x1b[36m%s\x1b[39m\n"                // Only used with -Q; Count packages
+        "\t-i\t\t\t\x1b[36m%s\x1b[39m\n"                // Only used with -Q; Show package info
+        "\t-w\t\t\t\x1b[36m%s\x1b[39m\n"                // Only used with -R; Remove with dependencies
+        "\t-f\t\t\t\x1b[36m%s\x1b[39m\n"                // Only used with -R; Ignore dependencies
+        "\t-h/help\t\t\t\x1b[36m%s\x1b[0m\n",          // Print this help message.
+
+        _("Install a package"),
+        _("Uninstall a package"),
+        _("Update local repository"),
+        _("Perform a system upgrade"),
+        _("Query a package installed"),
+        _("Only used with -Q; Query the repository instead"),
+        _("Only used with -Q; Count packages"),
+        _("Only used with -Q; Show package info"),
+        _("Only used with -R; Remove with dependencies"),
+        _("Only used with -R; Ignore dependencies"),
+        _("Print this help message.")
+);
 }
 
 static const char* normalize_arg(const char* arg) {
@@ -114,9 +127,9 @@ int parse_args(const int argc, char** argv, Args * args) {
             for (int j = 1; j < strlen(arg); j++) {
                 if (!parse_short_args(arg[j], args)) {
                     errs++;
-                    char * err_format = get_locale_fmt("\x1b[1;31mError:\x1b[39m unknown option -%c\x1b[0m\n", arg[j]);
-                    fprintf(stderr, "%s", err_format);
-                    free(err_format);
+                    char buf[256];
+                    snprintf(buf, sizeof(buf), _("Error: unknown option -%c"), arg[j]);
+                    fprintf(stderr, "\x1b[1;31m%s\x1b[0m\n", buf);
                 }
             }
         }
@@ -140,10 +153,12 @@ int parse_args(const int argc, char** argv, Args * args) {
         (args->query && args->remove) ||
         (args->remove && args->search) ||
         (args->query && args->upgrade)) {
-        fprintf(stderr, "\x1b[1;31mError: \x1b[39;1mbad arguments\n\n");
-        fprintf(stderr, "Prohibited combinations:\n");
-        fprintf(stderr, "\x1b[31minstall + query\ninstall + search\nquery + remove\nremove + search\nquery + upgrade\x1b[0m\n");
-        fprintf(stderr, "\x1b[1mUse help or -h for more information\x1b[0m\n");
+
+        fprintf(stderr, "\x1b[1;31m%s\x1b[0m\n\n", _("Error: bad arguments"));
+        fprintf(stderr, "%s\n", _("Prohibited combinations:"));
+        fprintf(stderr, "\x1b[31m%s\x1b[0m\n",
+                _("install + query\ninstall + search\nquery + remove\nremove + search\nquery + upgrade"));
+        fprintf(stderr, "\x1b[1m%s\x1b[0m\n", _("Use --help or -h for more information"));
         return 1;
     }
 
