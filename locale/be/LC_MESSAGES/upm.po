@@ -1,0 +1,190 @@
+# belarusian translation for upm
+# copyright (c) 2025 amapekibert
+# this file is distributed under the same license as upm
+
+msgid ""
+msgstr ""
+"Project-Id-Version: upm 1.0\n"
+"Report-Msgid-Bugs-To: amapekibert\n"
+"POT-Creation-Date: 2025-11-8 00:00+0000\n"
+"PO-Revision-Date: 2025-11-8 00:00+0000\n"
+"Last-Translator: amapekibert amapekibert@duck.com\n"
+"Language-Team: Belarusian\n"
+"Language: be\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.c
+#, c-format
+msgid "Signature is valid"
+msgstr "Подпіс сапраўдны"
+
+msgid "Error: Signature isn't valid"
+msgstr "Памылка: Подпіс несапраўдны"
+
+msgid "Hash is valid"
+msgstr "Хэш сапраўдны"
+
+msgid "Error: Hash isn't valid"
+msgstr "Памылка: Хэш несапраўдны"
+
+#: src/verification/verification.c
+#, c-format
+msgid "Error: Cannot open signature file"
+msgstr "Памылка: Не ўдалося адкрыць файл подпісу"
+
+msgid "Error: Cannot open original file"
+msgstr "Памылка: Не ўдалося адкрыць арыгінальны файл"
+
+msgid "Cannot open file for hash verification"
+msgstr "Не ўдалося адкрыць файл для праверкі хэша"
+
+#: src/utils/args.c
+#, c-format
+msgid "Usage:"
+msgstr "Выкарыстанне:"
+
+msgid "upm [install/remove/query] [options] <packages>"
+msgstr "upm [install/remove/query] [опцыі] <пакеты>"
+
+msgid "Install a package"
+msgstr "Усталяваць пакет"
+
+msgid "Uninstall a package"
+msgstr "Выдаліць пакет"
+
+msgid "Update local repository"
+msgstr "Абнавіць лакальны рэпазіторый"
+
+msgid "Perform a system upgrade"
+msgstr "Выканаць абнаўленне сістэмы"
+
+msgid "Query a package installed"
+msgstr "Запытаць усталяваны пакет"
+
+msgid "Only used with -Q; Query the repository instead"
+msgstr "Толькі з -Q; Шукаць у рэпазіторыі замест усталяваных"
+
+msgid "Only used with -Q; Count packages"
+msgstr "Толькі з -Q; Падлічыць колькасць пакетаў"
+
+msgid "Only used with -Q; Show package info"
+msgstr "Толькі з -Q; Паказаць інфармацыю пра пакет"
+
+msgid "Only used with -R; Remove with dependencies"
+msgstr "Толькі з -R; Выдаліць разам з залежнасцямі"
+
+msgid "Only used with -R; Ignore dependencies"
+msgstr "Толькі з -R; Ігнараваць залежнасці"
+
+msgid "Print this help message."
+msgstr "Паказаць гэтую даведку."
+
+msgid "Error: unknown option -%c"
+msgstr "Памылка: невядомая опцыя -%c"
+
+msgid "Error: bad arguments"
+msgstr "Памылка: няправільныя аргументы"
+
+msgid "Prohibited combinations:"
+msgstr "Забароненыя камбінацыі:"
+
+msgid "Use help or -h for more information"
+msgstr "Выкарыстоўвайце --help ці -h для падрабязнай інфармацыі"
+
+#: src/utils/init_dirs.c
+#, c-format
+msgid "Error: failed to create directory ~/.bin"
+msgstr "Памылка: не ўдалося стварыць каталог ~/.bin"
+
+msgid "Error: failed to create directory ~/.cache\n"
+msgstr "Памылка: не ўдалося стварыць дырэкторыю ~/.cache\n"
+
+#: src/tests/test.c
+#, c-format
+msgid "==> Testing Directories...\n"
+msgstr "==> Тэставанне каталогаў...\n"
+
+msgid "==> Failed testing directories.\n"
+msgstr "==> Не ўдалося праверыць каталогі.\n"
+
+msgid "==> Done testing directories...\n"
+msgstr "==> Тэставанне каталогаў завершана...\n"
+
+#: src/json/parse_ubuild.c:24
+#, c-format
+msgid "Error: Can't open ubuild.json\n"
+msgstr "Памылка: Не ўдаецца адкрыць ubuild.json\n"
+
+#: src/json/serialize.c:113
+#, c-format
+msgid "Error: Failed to parse JSON"
+msgstr "Памылка: Не ўдалося распарсіць JSON"
+
+msgid "Error: Failed to change directory to %s"
+msgstr "Памылка: Не ўдалося перайсці ў дырэкторыю %s"
+
+msgid "Error: Failed to execute command"
+msgstr "Памылка: Не ўдалося выканаць каманду"
+
+msgid "Error: Failed to change to original directory"
+msgstr "Памылка: Не ўдалося вярнуцца ў пачатковую дырэкторыю"
+
+msgid "Error: Failed to get username."
+msgstr "Памылка: Не ўдалося атрымаць імя карыстальніка."
+
+msgid "Packages (%zu)"
+msgstr "Пакеты (%zu)"
+
+msgid "Proceed? [Y/n]"
+msgstr "Працягнуць? [T/н]"
+
+msgid "-> Performing install..."
+msgstr "-> Выконваецца ўсталяванне..."
+
+msgid "-> Changing directory to %s..."
+msgstr "-> Пераход у дырэкторыю %s..."
+
+msgid "-> Package installed successfully!"
+msgstr "-> Пакет паспяхова ўсталяваны!"
+
+msgid "-> Performing build..."
+msgstr "-> Выконваецца зборка..."
+
+msgid "No work to do."
+msgstr "Няма што рабіць."
+
+#: src/download/download.c
+#, c-format
+msgid "Failed to initialize CURL"
+msgstr "Не ўдалося ініцыялізаваць CURL"
+
+msgid "Could not determine home directory"
+msgstr "Не ўдалося вызначыць хатнюю дырэкторыю"
+
+msgid "Downloading:"
+msgstr "Загрузка:"
+
+msgid "File downloaded successfully to:"
+msgstr "Файл паспяхова загружаны ў:"
+
+msgid "Download failed:"
+msgstr "Памылка загрузкі:"
+
+msgid "Failed to open file:"
+msgstr "Не ўдалося адкрыць файл:"
+
+#: src/decompress/decompress.c
+#, c-format
+msgid "No downloaded file found"
+msgstr "Загружаны файл не знойдзены"
+
+msgid "Extracting package..."
+msgstr "Распакоўка пакета..."
+
+msgid "Failed to open archive:"
+msgstr "Не ўдалося адкрыць архіў:"
+
+msgid "Extracted successfully to:"
+msgstr "Паспяхова распакавана ў:"

@@ -5,21 +5,186 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: upm 1.0\n"
-"Report-Msgid-Bugs-To: namnam1105\n"
-"POT-Creation-Date: 2025-10-21 00:00+0000\n"
-"PO-Revision-Date: 2025-10-21 00:00+0000\n"
-"Last-Translator: namnam1105 noname1105678@gmail.com\n"
+"Report-Msgid-Bugs-To: amapekibert\n"
+"POT-Creation-Date: 2025-11-8 00:00+0000\n"
+"PO-Revision-Date: 2025-11-8 00:00+0000\n"
+"Last-Translator: amapekibert amapekibert@duck.com\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "ERR_CREATE_BIN_FOLDER\n"
-msgstr "Не удалось создать папку ~/.bin\n"
+#: main.c
+#, c-format
+msgid "Signature is valid"
+msgstr "Подпись действительна"
 
-msgid "ERR_CREATE_CACHE_FOLDER\n"
-msgstr "Не удалось создать папку ~/.cache\n"
+msgid "Error: Signature isn't valid"
+msgstr "Ошибка: Подпись недействительна"
 
-msgid "ERR_UNKNOWN_OPT\n"
-msgstr "\x1b[1;31mОшибка:\x1b[39m неизвестный параметр -%c\x1b[0m\n"
+msgid "Hash is valid"
+msgstr "Хеш действителен"
+
+msgid "Error: Hash isn't valid"
+msgstr "Ошибка: Хеш недействителен"
+
+#: src/verification/verification.c
+#, c-format
+msgid "Error: Cannot open signature file"
+msgstr "Ошибка: Не удалось открыть файл подписи"
+
+msgid "Error: Cannot open original file"
+msgstr "Ошибка: Не удалось открыть оригинальный файл"
+
+msgid "Cannot open file for hash verification"
+msgstr "Не удалось открыть файл для проверки хеша"
+
+#: src/utils/args.c
+#, c-format
+msgid "Usage:"
+msgstr "Использование:"
+
+msgid "upm [install/remove/query] [options] <packages>"
+msgstr "upm [install/remove/query] [опции] <пакеты>"
+
+msgid "Install a package"
+msgstr "Установить пакет"
+
+msgid "Uninstall a package"
+msgstr "Удалить пакет"
+
+msgid "Update local repository"
+msgstr "Обновить локальный репозиторий"
+
+msgid "Perform a system upgrade"
+msgstr "Выполнить обновление системы"
+
+msgid "Query a package installed"
+msgstr "Запросить установленный пакет"
+
+msgid "Only used with -Q; Query the repository instead"
+msgstr "Только с -Q; Искать в репозитории вместо установленных"
+
+msgid "Only used with -Q; Count packages"
+msgstr "Только с -Q; Подсчитать количество пакетов"
+
+msgid "Only used with -Q; Show package info"
+msgstr "Только с -Q; Показать информацию о пакете"
+
+msgid "Only used with -R; Remove with dependencies"
+msgstr "Только с -R; Удалить вместе с зависимостями"
+
+msgid "Only used with -R; Ignore dependencies"
+msgstr "Только с -R; Игнорировать зависимости"
+
+msgid "Print this help message."
+msgstr "Показать эту справку."
+
+msgid "Error: unknown option -%c"
+msgstr "Ошибка: неизвестная опция -%c"
+
+msgid "Error: bad arguments"
+msgstr "Ошибка: неправильные аргументы"
+
+msgid "Prohibited combinations:"
+msgstr "Запрещённые комбинации:"
+
+msgid "Use help or -h for more information"
+msgstr "Используйте --help или -h для подробной информации"
+
+#: src/utils/init_dirs.c
+#, c-format
+msgid "Error: failed to create directory ~/.bin"
+msgstr "Ошибка: не удалось создать каталог ~/.bin"
+
+msgid "Error: failed to create directory ~/.cache\n"
+msgstr "Ошибка: не удалось создать директорию ~/.cache\n"
+
+#: src/tests/test.c
+#, c-format
+msgid "==> Testing Directories...\n"
+msgstr "==> Тестирование каталогов...\n"
+
+msgid "==> Failed testing directories.\n"
+msgstr "==> Не удалось проверить каталоги.\n"
+
+msgid "==> Done testing directories...\n"
+msgstr "==> Тестирование каталогов завершено...\n"
+
+#: src/json/parse_ubuild.c:24
+#, c-format
+msgid "Error: Can't open ubuild.json\n"
+msgstr "Ошибка: Не удается открыть ubuild.json\n"
+
+#: src/json/serialize.c:113
+#, c-format
+msgid "Error: Failed to parse JSON"
+msgstr "Ошибка: Не удалось разобрать JSON"
+
+msgid "Error: Failed to change directory to %s"
+msgstr "Ошибка: Не удалось перейти в директорию %s"
+
+msgid "Error: Failed to execute command"
+msgstr "Ошибка: Не удалось выполнить команду"
+
+msgid "Error: Failed to change to original directory"
+msgstr "Ошибка: Не удалось вернуться в исходную директорию"
+
+msgid "Error: Failed to get username."
+msgstr "Ошибка: Не удалось получить имя пользователя."
+
+msgid "Packages (%zu)"
+msgstr "Пакеты (%zu)"
+
+msgid "Proceed? [Y/n]"
+msgstr "Продолжить? [Д/н]"
+
+msgid "-> Performing install..."
+msgstr "-> Выполняется установка..."
+
+msgid "-> Changing directory to %s..."
+msgstr "-> Переход в директорию %s..."
+
+msgid "-> Package installed successfully!"
+msgstr "-> Пакет успешно установлен!"
+
+msgid "-> Performing build..."
+msgstr "-> Выполняется сборка..."
+
+msgid "No work to do."
+msgstr "Нечего делать."
+
+#: src/download/download.c
+#, c-format
+msgid "Failed to initialize CURL"
+msgstr "Не удалось инициализировать CURL"
+
+msgid "Could not determine home directory"
+msgstr "Не удалось определить домашнюю директорию"
+
+msgid "Downloading:"
+msgstr "Загрузка:"
+
+msgid "File downloaded successfully to:"
+msgstr "Файл успешно загружен в:"
+
+msgid "Download failed:"
+msgstr "Ошибка загрузки:"
+
+msgid "Failed to open file:"
+msgstr "Не удалось открыть файл:"
+
+#: src/decompress/decompress.c
+#, c-format
+msgid "No downloaded file found"
+msgstr "Загруженный файл не найден"
+
+msgid "Extracting package..."
+msgstr "Распаковка пакета..."
+
+msgid "Failed to open archive:"
+msgstr "Не удалось открыть архив:"
+
+msgid "Extracted successfully to:"
+msgstr "Успешно распаковано в:"

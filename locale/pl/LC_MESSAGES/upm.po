@@ -1,0 +1,190 @@
+# polish translation for upm
+# copyright (c) 2025 amapekibert
+# this file is distributed under the same license as upm
+
+msgid ""
+msgstr ""
+"Project-Id-Version: upm 1.0\n"
+"Report-Msgid-Bugs-To: amapekibert\n"
+"POT-Creation-Date: 2025-11-8 00:00+0000\n"
+"PO-Revision-Date: 2025-11-8 00:00+0000\n"
+"Last-Translator: amapekibert amapekibert@duck.com\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.c
+#, c-format
+msgid "Signature is valid"
+msgstr "Podpis jest prawidłowy"
+
+msgid "Error: Signature isn't valid"
+msgstr "Błąd: Podpis jest nieprawidłowy"
+
+msgid "Hash is valid"
+msgstr "Hash jest prawidłowy"
+
+msgid "Error: Hash isn't valid"
+msgstr "Błąd: Hash jest nieprawidłowy"
+
+#: src/verification/verification.c
+#, c-format
+msgid "Error: Cannot open signature file"
+msgstr "Błąd: Nie można otworzyć pliku podpisu"
+
+msgid "Error: Cannot open original file"
+msgstr "Błąd: Nie można otworzyć oryginalnego pliku"
+
+msgid "Cannot open file for hash verification"
+msgstr "Nie można otworzyć pliku do weryfikacji hashu"
+
+#: src/utils/args.c
+#, c-format
+msgid "Usage:"
+msgstr "Użycie:"
+
+msgid "upm [install/remove/query] [options] <packages>"
+msgstr "upm [install/remove/query] [opcje] <pakiety>"
+
+msgid "Install a package"
+msgstr "Zainstaluj pakiet"
+
+msgid "Uninstall a package"
+msgstr "Odinstaluj pakiet"
+
+msgid "Update local repository"
+msgstr "Zaktualizuj lokalne repozytorium"
+
+msgid "Perform a system upgrade"
+msgstr "Wykonaj aktualizację systemu"
+
+msgid "Query a package installed"
+msgstr "Zapytaj o zainstalowany pakiet"
+
+msgid "Only used with -Q; Query the repository instead"
+msgstr "Tylko z -Q; Przeszukaj repozytorium zamiast zainstalowanych"
+
+msgid "Only used with -Q; Count packages"
+msgstr "Tylko z -Q; Policz pakiety"
+
+msgid "Only used with -Q; Show package info"
+msgstr "Tylko z -Q; Pokaż informacje o pakiecie"
+
+msgid "Only used with -R; Remove with dependencies"
+msgstr "Tylko z -R; Usuń wraz z zależnościami"
+
+msgid "Only used with -R; Ignore dependencies"
+msgstr "Tylko z -R; Ignoruj zależności"
+
+msgid "Print this help message."
+msgstr "Wyświetl tę pomoc."
+
+msgid "Error: unknown option -%c"
+msgstr "Błąd: nieznana opcja -%c"
+
+msgid "Error: bad arguments"
+msgstr "Błąd: nieprawidłowe argumenty"
+
+msgid "Prohibited combinations:"
+msgstr "Zabronione kombinacje:"
+
+msgid "Use help or -h for more information"
+msgstr "Użyj --help lub -h dla szczegółowych informacji"
+
+#: src/utils/init_dirs.c
+#, c-format
+msgid "Error: failed to create directory ~/.bin"
+msgstr "Błąd: nie udało się utworzyć katalogu ~/.bin"
+
+msgid "Error: failed to create directory ~/.cache\n"
+msgstr "Błąd: nie udało się utworzyć katalogu ~/.cache\n"
+
+#: src/tests/test.c
+#, c-format
+msgid "==> Testing Directories...\n"
+msgstr "==> Testowanie katalogów...\n"
+
+msgid "==> Failed testing directories.\n"
+msgstr "==> Nie udało się przetestować katalogów.\n"
+
+msgid "==> Done testing directories...\n"
+msgstr "==> Testowanie katalogów zakończone...\n"
+
+#: src/json/parse_ubuild.c:24
+#, c-format
+msgid "Error: Can't open ubuild.json\n"
+msgstr "Błąd: Nie można otworzyć ubuild.json\n"
+
+#: src/json/serialize.c:113
+#, c-format
+msgid "Error: Failed to parse JSON"
+msgstr "Błąd: Nie udało się przetworzyć JSON"
+
+msgid "Error: Failed to change directory to %s"
+msgstr "Błąd: Nie udało się przejść do katalogu %s"
+
+msgid "Error: Failed to execute command"
+msgstr "Błąd: Nie udało się wykonać polecenia"
+
+msgid "Error: Failed to change to original directory"
+msgstr "Błąd: Nie udało się wrócić do oryginalnego katalogu"
+
+msgid "Error: Failed to get username."
+msgstr "Błąd: Nie udało się pobrać nazwy użytkownika."
+
+msgid "Packages (%zu)"
+msgstr "Pakiety (%zu)"
+
+msgid "Proceed? [Y/n]"
+msgstr "Kontynuować? [T/n]"
+
+msgid "-> Performing install..."
+msgstr "-> Przeprowadzanie instalacji..."
+
+msgid "-> Changing directory to %s..."
+msgstr "-> Przechodzenie do katalogu %s..."
+
+msgid "-> Package installed successfully!"
+msgstr "-> Pakiet zainstalowany pomyślnie!"
+
+msgid "-> Performing build..."
+msgstr "-> Przeprowadzanie kompilacji..."
+
+msgid "No work to do."
+msgstr "Nie ma nic do zrobienia."
+
+#: src/download/download.c
+#, c-format
+msgid "Failed to initialize CURL"
+msgstr "Nie udało się zainicjować CURL"
+
+msgid "Could not determine home directory"
+msgstr "Nie można określić katalogu domowego"
+
+msgid "Downloading:"
+msgstr "Pobieranie:"
+
+msgid "File downloaded successfully to:"
+msgstr "Plik pomyślnie pobrany do:"
+
+msgid "Download failed:"
+msgstr "Błąd pobierania:"
+
+msgid "Failed to open file:"
+msgstr "Nie udało się otworzyć pliku:"
+
+#: src/decompress/decompress.c
+#, c-format
+msgid "No downloaded file found"
+msgstr "Nie znaleziono pobranego pliku"
+
+msgid "Extracting package..."
+msgstr "Rozpakowywanie pakietu..."
+
+msgid "Failed to open archive:"
+msgstr "Nie udało się otworzyć archiwum:"
+
+msgid "Extracted successfully to:"
+msgstr "Pomyślnie rozpakowano do:"
