@@ -28,20 +28,6 @@ int main(const int argc, char *argv[]) {
     printf("S,I - %d\nR,d - %d\nQ - %d\n", args.install, args.remove, args.query);
 
     if (args.install) {
-        int gpg_result = verify_gpg("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.asc");
-        if (gpg_result == 0) {
-            printf("\x1b[1;37m%s\x1b[0m\n", _("Signature is valid"));
-        } else {
-            printf("\x1b[1;31m%s\x1b[0m\n", _("Error: Signature isn't valid"));
-        }
-
-        int hash_result = verify_hash("../packages/uwufetch.tar.zst", "../packages/uwufetch.tar.zst.blake2b512");
-        if (hash_result == 0) {
-            printf("\x1b[1;37m%s\x1b[0m\n", _("Hash is valid"));
-        } else {
-            printf("\x1b[1;31m%s\x1b[0m\n", _("Error: Hash isn't valid"));
-        }
-
         install_func(&args);
         // TODO: insert the actual install function (self-explanatory)
     }

@@ -88,35 +88,48 @@ int perform_install(const char** install_cmds, size_t cmd_count, const char* des
     char* current_dir = getcwd(NULL, 0);
     printf("\x1b[1;32m%s\x1b[0m\n", _("-> Performing install..."));
     printf("\x1b[1;32m");
+    printf("%s\n", _("-> Creating pkgdir..."));
+    const char* username_c = getenv("USER");
+    if (username_c == NULL) {
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to get username."));
+    }
+    char *template = malloc(100);
+    if (strcmp(username_c, "root") == 0) {
+        sprintf(template, "/tmp/temp_pkgdir.XXXXXX");
+    } else {
+        sprintf(template, "/home/%s/.cache/upm/temp_pkgdir.XXXXXX", username_c);
+    }
+    const char *dir_name = mkdtemp(template);
+    setenv("pkgdir",dir_name,1);
+    free(template);
     printf(_("-> Changing directory to %s..."), dest);
-    printf("\x1b[0m\n");
     if (chdir(dest) != 0) {
         fprintf(stderr, "\x1b[31;1m");
-        printf(_("Error: Failed to change directory to %s"), dest);
+        printf(_("==> Error: Failed to change directory to %s"), dest);
         printf("\x1b[0m\n");
         free(current_dir);
         return 1;
     }
+    // return 1;
+    printf("\n%s\n", _("-> Running install commands..."));
     for (size_t i = 0; i < cmd_count; i++) {
-        int result = system(install_cmds[i]);
+        // printf("%s\n", install_cmds[i]);
+        const int result = system(install_cmds[i]);
         if (result != 0) {
-            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to execute command"));
-            return 1;
+            // ABORT ALL!!!
         }
     }
-    if (chdir(current_dir) != 0) {
-        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to change to original directory"));
-        return 1;
-    }
-    printf("\x1b[1;32m%s\x1b[0m\n", _("-> Package installed successfully!"));
+
+
+    // int del_res = rmdir(dir_name);
     free(current_dir);
     return 0;
 }
 
 int perform_build(const char** build_cmds, size_t cmd_count, const char* dest) {
-    char* current_dir = getcwd(NULL, 0);
+    char* current_dir = getcwd(nullptr, 0);
     printf("\x1b[1;32m%s\x1b[0m\n", _("-> Performing build..."));
-    printf("\x1b[1;32m");
+    printf("\x1b[1;34m");
     printf(_("-> Changing directory to %s..."), dest);
     printf("\x1b[0m\n");
     if (chdir(dest) != 0) {
@@ -129,12 +142,14 @@ int perform_build(const char** build_cmds, size_t cmd_count, const char* dest) {
     for (size_t i = 0; i < cmd_count; i++) {
         int result = system(build_cmds[i]);
         if (result != 0) {
-            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to execute command"));
+            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Failed to execute command"));
+            free(current_dir);
             return 1;
         }
     }
     if (chdir(current_dir) != 0) {
-        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to change to original directory"));
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Failed to change to original directory"));
+        free(current_dir);
         return 1;
     }
     free(current_dir);
@@ -143,7 +158,7 @@ int perform_build(const char** build_cmds, size_t cmd_count, const char* dest) {
 
 int install_func(Args* args) {
     if (args->packages_count < 1) {
-        fprintf(stderr, "\x1b[1;33m%s\x1b[0m\n", _("No work to do."));
+        fprintf(stderr, "\x1b[1;33m%s\x1b[0m\n", _("-> No work to do."));
     }
     for (int pkg_idx = 0; pkg_idx < args->packages_count; pkg_idx++) {
         const char* package = args->packages[pkg_idx];
@@ -155,7 +170,7 @@ int install_func(Args* args) {
             char* absolute_path = get_absolute_path(package);
             const char* username_c = getenv("USER");
             if (username_c == NULL) {
-                fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to get username."));
+                fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Failed to get username."));
             }
 
             char* filename = get_filename(absolute_path);
@@ -181,16 +196,8 @@ int install_func(Args* args) {
                 return parse_result.status;
             }
 
-            const char** install_cmds;
-            size_t install_cmd_count;
-
-            if (strcmp(username_c, "root") == 0) {
-                install_cmds = (const char**)parse_result.ubuild.install_root;
-                install_cmd_count = parse_result.ubuild.install_root_count;
-            } else {
-                install_cmds = (const char**)parse_result.ubuild.install;
-                install_cmd_count = parse_result.ubuild.install_count;
-            }
+            const auto install_cmds = (const char **) parse_result.ubuild.install;
+            const size_t install_cmd_count = parse_result.ubuild.install_count;
 
             bool agreement = print_pre_install_info(&parse_result.ubuild, 1);
             if (!agreement) {

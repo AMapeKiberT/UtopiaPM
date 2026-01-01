@@ -36,7 +36,7 @@ void print_help() {
     print_usage();
     fprintf(stderr,
         "\x1b[1m"                  // жирний текст для заголовків
-        "\t-S/-I/install/add\t\x1b[36m%s\x1b[39m\n"    // Install a package
+        "\t-S/-i/install/add\t\x1b[36m%s\x1b[39m\n"    // Install a package
         "\t-R/-d/remove/delete\t\x1b[36m%s\x1b[39m\n"  // Uninstall a package
         "\t-y/update\t\t\x1b[36m%s\x1b[39m\n"          // Update local repository
         "\t-u/upgrade\t\t\x1b[36m%s\x1b[39m\n"          // Perform a system upgrade
@@ -81,7 +81,7 @@ static bool parse_short_args(char flag, Args* args) {
     switch (flag) {
         case 'S':
         case 'a':
-        case 'I': args->install = true; return true;
+        case 'i': args->install = true; return true;
         case 'y': args->update = true; return true;
         case 'u': args->upgrade = true; return true;
         case 'R':
@@ -89,7 +89,7 @@ static bool parse_short_args(char flag, Args* args) {
         case 'Q': args->query = true; return true;
         case 's': args->search = true; return true;
         case 'c': args->count = true; return true;
-        case 'i': args->info = true; return true;
+        case 'I': args->info = true; return true;
         case 'v': args->version = true; return true;
         case 'w': args->with_deps = true; return true;
         case 'f': args->ignore_deps = true; return true;
@@ -100,6 +100,9 @@ static bool parse_short_args(char flag, Args* args) {
 
 int parse_args(const int argc, char** argv, Args * args) {
     int errs = 0;
+    if (argc < 2) {
+        args->help = true;
+    }
     args->packages = malloc(argc * sizeof(char*));
 
     for (int i = 1; i < argc; i++) {
@@ -145,7 +148,7 @@ int parse_args(const int argc, char** argv, Args * args) {
 
     if (args->help) {
         print_help();
-        return 0;
+        return 2;
     }
 
     if ((args->install && args->query) ||

@@ -21,7 +21,7 @@ ParseResult parse_ubuild(const char* pkgPath) {
     free(filepath);
 
     if (!is) {
-        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Can't open ubuild.json\n"));;
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Can't open ubuild.json\n"));;
         return result;
     }
 

@@ -110,7 +110,7 @@ int serialize_ubuild(const char* json_string, size_t json_len, Ubuild* out_ubuil
 
     yyjson_doc* document = yyjson_read(json_string, json_len, 0);
     if (!document) {
-        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("Error: Failed to parse JSON"));;
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Failed to parse JSON"));;
         return -1;
     }
 
