@@ -13,6 +13,8 @@
 #include <sys/stat.h>
 
 #include "install/install.h"
+#include "remove/remove.h"
+#include "query/query.h"
 #include "verification/verification.h"
 
 
@@ -43,10 +45,11 @@ int main(const int argc, char *argv[]) {
     }
 
     if (args.remove) {
-        // remove_func()
+        remove_func(&args);
         // TODO: insert the actual remove function
     }
     if (args.query) {
+        query_func(&args);
         // query_func()
         // okay you get it
     }

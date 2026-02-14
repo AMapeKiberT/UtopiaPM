@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 
-#include "../utils/locales.h"  // обов'язково для _()
+#include "../utils/locales.h"
 
 int verify_gpg(const char *original_file, const char *asc_file) {
     gpgme_ctx_t ctx;

@@ -35,7 +35,7 @@ void print_usage() {
 void print_help() {
     print_usage();
     fprintf(stderr,
-        "\x1b[1m"                  // жирний текст для заголовків
+        "\x1b[1m"
         "\t-S/-i/install/add\t\x1b[36m%s\x1b[39m\n"    // Install a package
         "\t-R/-d/remove/delete\t\x1b[36m%s\x1b[39m\n"  // Uninstall a package
         "\t-y/update\t\t\x1b[36m%s\x1b[39m\n"          // Update local repository

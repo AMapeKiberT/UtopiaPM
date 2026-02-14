@@ -8,6 +8,11 @@
 #include <unistd.h>
 #include <ctype.h>
 #include <stdbool.h>
+#include <sys/stat.h>
+#include <dirent.h>
+#include <fcntl.h>
+#include <errno.h>
+#include "yyjson.h"
 #include "../download/download.h"
 #include "../archive/decompress.h"
 #include "../json/parse_ubuild.h"
@@ -84,7 +89,277 @@ bool print_pre_install_info(const Ubuild* ubuild_array, size_t count) {
     return true;
 }
 
-int perform_install(const char** install_cmds, size_t cmd_count, const char* dest) {
+static int ensure_dir_recursive(const char* path, mode_t mode) {
+    char tmp[PATH_MAX];
+    size_t len = strlen(path);
+    if (len >= sizeof(tmp)) {
+        return 1;
+    }
+    strcpy(tmp, path);
+    if (tmp[len - 1] == '/') {
+        tmp[len - 1] = '\0';
+    }
+    for (char* p = tmp + 1; *p; p++) {
+        if (*p == '/') {
+            *p = '\0';
+            if (mkdir(tmp, mode) != 0 && errno != EEXIST) {
+                *p = '/';
+                return 1;
+            }
+            *p = '/';
+        }
+    }
+    if (mkdir(tmp, mode) != 0 && errno != EEXIST) {
+        return 1;
+    }
+    return 0;
+}
+
+static int copy_file_with_mode(const char* src, const char* dst, mode_t mode) {
+    int in_fd = open(src, O_RDONLY);
+    if (in_fd < 0) {
+        return 1;
+    }
+    int out_fd = open(dst, O_WRONLY | O_CREAT | O_TRUNC, mode & 07777);
+    if (out_fd < 0) {
+        close(in_fd);
+        return 1;
+    }
+
+    char buf[8192];
+    ssize_t bytes;
+    while ((bytes = read(in_fd, buf, sizeof(buf))) > 0) {
+        ssize_t written = 0;
+        while (written < bytes) {
+            ssize_t res = write(out_fd, buf + written, bytes - written);
+            if (res <= 0) {
+                close(in_fd);
+                close(out_fd);
+                return 1;
+            }
+            written += res;
+        }
+    }
+    if (bytes < 0) {
+        close(in_fd);
+        close(out_fd);
+        return 1;
+    }
+
+    fchmod(out_fd, mode & 07777);
+    close(in_fd);
+    close(out_fd);
+    return 0;
+}
+
+typedef struct {
+    char** items;
+    size_t count;
+    size_t cap;
+} StringList;
+
+static const char* normalize_root_path(const char* path) {
+    if (!path || path[0] == '\0') {
+        return path;
+    }
+    while (path[0] == '/' && path[1] == '/') {
+        path++;
+    }
+    return path;
+}
+
+static int string_list_push(StringList* list, const char* value) {
+    if (!list || !value) {
+        return 1;
+    }
+    value = normalize_root_path(value);
+    if (list->count == list->cap) {
+        size_t new_cap = list->cap == 0 ? 32 : list->cap * 2;
+        char** new_items = realloc(list->items, new_cap * sizeof(char*));
+        if (!new_items) {
+            return 1;
+        }
+        list->items = new_items;
+        list->cap = new_cap;
+    }
+    list->items[list->count++] = strdup(value);
+    return 0;
+}
+
+static void string_list_free(StringList* list) {
+    if (!list) {
+        return;
+    }
+    for (size_t i = 0; i < list->count; i++) {
+        free(list->items[i]);
+    }
+    free(list->items);
+    list->items = NULL;
+    list->count = 0;
+    list->cap = 0;
+}
+
+static int copy_tree_and_record(const char* src, const char* dst, StringList* record) {
+    struct stat st;
+    if (lstat(src, &st) != 0) {
+        return 1;
+    }
+
+    if (S_ISDIR(st.st_mode)) {
+        if (mkdir(dst, st.st_mode & 07777) != 0 && errno != EEXIST) {
+            return 1;
+        }
+        DIR* dir = opendir(src);
+        if (!dir) {
+            return 1;
+        }
+        struct dirent* entry;
+        while ((entry = readdir(dir)) != NULL) {
+            if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
+                continue;
+            }
+            char child_src[PATH_MAX];
+            char child_dst[PATH_MAX];
+            snprintf(child_src, sizeof(child_src), "%s/%s", src, entry->d_name);
+            if (strcmp(dst, "/") == 0) {
+                snprintf(child_dst, sizeof(child_dst), "/%s", entry->d_name);
+            } else {
+                snprintf(child_dst, sizeof(child_dst), "%s/%s", dst, entry->d_name);
+            }
+            if (copy_tree_and_record(child_src, child_dst, record) != 0) {
+                closedir(dir);
+                return 1;
+            }
+        }
+        closedir(dir);
+        return 0;
+    }
+
+    if (S_ISLNK(st.st_mode)) {
+        char link_target[PATH_MAX];
+        ssize_t len = readlink(src, link_target, sizeof(link_target) - 1);
+        if (len < 0) {
+            return 1;
+        }
+        link_target[len] = '\0';
+        unlink(dst);
+        if (symlink(link_target, dst) != 0) {
+            return 1;
+        }
+        return string_list_push(record, dst);
+    }
+
+    if (S_ISREG(st.st_mode)) {
+        if (copy_file_with_mode(src, dst, st.st_mode) != 0) {
+            return 1;
+        }
+        return string_list_push(record, dst);
+    }
+
+    return 0;
+}
+
+static int remove_path_recursive(const char* path) {
+    struct stat st;
+    if (lstat(path, &st) != 0) {
+        return 0;
+    }
+
+    if (S_ISDIR(st.st_mode)) {
+        DIR* dir = opendir(path);
+        if (!dir) {
+            return 1;
+        }
+        struct dirent* entry;
+        while ((entry = readdir(dir)) != NULL) {
+            if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
+                continue;
+            }
+            char child_path[PATH_MAX];
+            snprintf(child_path, sizeof(child_path), "%s/%s", path, entry->d_name);
+            if (remove_path_recursive(child_path) != 0) {
+                closedir(dir);
+                return 1;
+            }
+        }
+        closedir(dir);
+        return rmdir(path) == 0 ? 0 : 1;
+    }
+
+    return unlink(path) == 0 ? 0 : 1;
+}
+
+static int write_install_db(const char* package_name, const char* package_version, const char* pkgdir) {
+    const char* home = getenv("HOME");
+    bool is_root = (geteuid() == 0);
+
+    char db_root[PATH_MAX];
+    if (is_root) {
+        snprintf(db_root, sizeof(db_root), "/var/lib/upm/installed");
+    } else {
+        if (!home) {
+            fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Failed to get home directory."));
+            return 1;
+        }
+        snprintf(db_root, sizeof(db_root), "%s/.cache/upm/installed", home);
+    }
+
+    if (ensure_dir_recursive(db_root, 0755) != 0) {
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m %s (%s)\n",
+                _("==> Error: Failed to create database directory:"), db_root, strerror(errno));
+        return 1;
+    }
+
+    char package_dir[PATH_MAX];
+    snprintf(package_dir, sizeof(package_dir), "%s/%s", db_root, package_name);
+    if (ensure_dir_recursive(package_dir, 0755) != 0) {
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m %s (%s)\n",
+                _("==> Error: Failed to create package directory:"), package_dir, strerror(errno));
+        return 1;
+    }
+
+    StringList files = {0};
+    int copy_res = copy_tree_and_record(pkgdir, "/", &files);
+    if (copy_res != 0) {
+        string_list_free(&files);
+        return 1;
+    }
+
+    yyjson_mut_doc* doc = yyjson_mut_doc_new(NULL);
+    yyjson_mut_val* root = yyjson_mut_obj(doc);
+    yyjson_mut_doc_set_root(doc, root);
+
+    if (package_name) {
+        yyjson_mut_obj_add_str(doc, root, "name", package_name);
+    }
+    if (package_version) {
+        yyjson_mut_obj_add_str(doc, root, "version", package_version);
+    }
+
+    yyjson_mut_val* files_arr = yyjson_mut_arr(doc);
+    for (size_t i = 0; i < files.count; i++) {
+        yyjson_mut_arr_add_str(doc, files_arr, files.items[i]);
+    }
+    yyjson_mut_obj_add_val(doc, root, "files", files_arr);
+
+    char manifest_path[PATH_MAX];
+    snprintf(manifest_path, sizeof(manifest_path), "%s/manifest.json", package_dir);
+    yyjson_write_err err;
+    if (!yyjson_mut_write_file(manifest_path, doc, YYJSON_WRITE_PRETTY, NULL, &err)) {
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m %s (%s)\n",
+                _("==> Error: Failed to write package manifest:"), manifest_path,
+                err.msg ? err.msg : _("unknown error"));
+        yyjson_mut_doc_free(doc);
+        string_list_free(&files);
+        return 1;
+    }
+
+    yyjson_mut_doc_free(doc);
+    string_list_free(&files);
+    return 0;
+}
+
+int perform_install(const char** install_cmds, size_t cmd_count, const char* dest, const char* package_name, const char* package_version) {
     char* current_dir = getcwd(NULL, 0);
     printf("\x1b[1;32m%s\x1b[0m\n", _("-> Performing install..."));
     printf("\x1b[1;32m");
@@ -99,29 +374,51 @@ int perform_install(const char** install_cmds, size_t cmd_count, const char* des
     } else {
         sprintf(template, "/home/%s/.cache/upm/temp_pkgdir.XXXXXX", username_c);
     }
-    const char *dir_name = mkdtemp(template);
-    setenv("pkgdir",dir_name,1);
-    free(template);
+    char *dir_name = mkdtemp(template);
+    if (!dir_name) {
+        fprintf(stderr, "\x1b[31;1m%s\x1b[0m\n", _("==> Error: Failed to create pkgdir."));
+        free(template);
+        free(current_dir);
+        return 1;
+    }
+    setenv("pkgdir", dir_name, 1);
     printf(_("-> Changing directory to %s..."), dest);
     if (chdir(dest) != 0) {
         fprintf(stderr, "\x1b[31;1m");
         printf(_("==> Error: Failed to change directory to %s"), dest);
         printf("\x1b[0m\n");
+        free(template);
         free(current_dir);
         return 1;
     }
-    // return 1;
     printf("\n%s\n", _("-> Running install commands..."));
     for (size_t i = 0; i < cmd_count; i++) {
-        // printf("%s\n", install_cmds[i]);
         const int result = system(install_cmds[i]);
         if (result != 0) {
-            // ABORT ALL!!!
+            free(template);
+            if (current_dir) {
+                chdir(current_dir);
+            }
+            free(current_dir);
+            return 1;
         }
     }
 
+    printf("\x1b[1;32m%s\x1b[0m\n", _("-> Copying files into / ..."));
+    if (write_install_db(package_name, package_version, dir_name) != 0) {
+        free(template);
+        if (current_dir) {
+            chdir(current_dir);
+        }
+        free(current_dir);
+        return 1;
+    }
 
-    // int del_res = rmdir(dir_name);
+    remove_path_recursive(dir_name);
+    free(template);
+    if (current_dir) {
+        chdir(current_dir);
+    }
     free(current_dir);
     return 0;
 }
@@ -196,7 +493,7 @@ int install_func(Args* args) {
                 return parse_result.status;
             }
 
-            const auto install_cmds = (const char **) parse_result.ubuild.install;
+            const auto install_cmds = (const char**)parse_result.ubuild.install;
             const size_t install_cmd_count = parse_result.ubuild.install_count;
 
             bool agreement = print_pre_install_info(&parse_result.ubuild, 1);
@@ -215,7 +512,15 @@ int install_func(Args* args) {
                     ubuild_free(&parse_result.ubuild);
                     return res;
                 }
-                perform_install(install_cmds, install_cmd_count, dest_path);
+                const char* pkg_name = parse_result.ubuild.name ? parse_result.ubuild.name : "package";
+                const char* pkg_version = parse_result.ubuild.version;
+                int install_res = perform_install(install_cmds, install_cmd_count, dest_path, pkg_name, pkg_version);
+                if (install_res != 0) {
+                    free(absolute_path);
+                    free(filename);
+                    ubuild_free(&parse_result.ubuild);
+                    return install_res;
+                }
             }
 
             free(absolute_path);

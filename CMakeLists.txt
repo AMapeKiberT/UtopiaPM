@@ -25,6 +25,10 @@ add_executable(
         src/download/download.h
         src/install/install.c
         src/install/install.h
+        src/remove/remove.c
+        src/remove/remove.h
+        src/query/query.c
+        src/query/query.h
         src/verification/verification.c
         src/verification/verification.h
         src/json/parse_ubuild.c
@@ -51,6 +55,10 @@ add_executable(
         src/download/download.h
         src/install/install.c
         src/install/install.h
+        src/remove/remove.c
+        src/remove/remove.h
+        src/query/query.c
+        src/query/query.h
         src/verification/verification.c
         src/verification/verification.h
         src/json/parse_ubuild.c
