@@ -49,7 +49,7 @@
 | Repositories          |   ✗    | Planning...                      |
 | Mirrors               |   ✗    | Planning....                     |
 | Configuration         |   ✓    | Added minimal config, full - soon|
-| Configuration         |   ✓?   | Testing alpha containers bwrap   |
+| Containers            |   ✓?   | Testing alpha containers bwrap...|
 | Localization          |   ✓    | Added eng, ukr localization      |
 
   ---
