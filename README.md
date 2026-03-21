@@ -64,7 +64,7 @@
   git clone https://codeberg.org/titago/UtopiaPM.git
   ```
   ```fish
-  cd UtopiaPM && mkdir build && cd build
+  cd UtopiaPM && mkdir build
   ```
 #### Compiling:
   ```fish
