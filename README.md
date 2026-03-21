@@ -39,11 +39,10 @@
 
 | Feature               | Status | Notes                            |
 |-----------------------|:------:|----------------------------------|
-| Arguments             |   ✓    | All arguments added and testing  |
 | Package downloading   |   ?    | Untested yet...                  |
 | Package install (bin) |   ✓    | Testing installation             |
 | Package compiling     |   ✓    | Testing compiling...             |
-| Package removing      |   ✓    | Add soon....                     |
+| Package removing      |   ✓    | Database and removing pkg - work |
 | Package update        |   ✗    | Planning                         |
 | Package verification  |   ✓?   | Maybe work...?                   |
 | Repositories          |   ✗    | Planning...                      |
