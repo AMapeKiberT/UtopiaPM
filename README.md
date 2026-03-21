@@ -8,7 +8,7 @@
 
 
 
-[![Performance](https://img.shields.io/badge/⚡️-blazing_fast-blue?style=for-the-badge)]()
+[![Meson](https://img.shields.io/badge/meson-darkgreen?style=for-the-badge)]()
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](https://codeberg.org/titago/UtopiaPM/src/branch/main/LICENSE)
 
   </div>
