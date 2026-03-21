@@ -40,16 +40,17 @@
 | Feature               | Status | Notes                            |
 |-----------------------|:------:|----------------------------------|
 | Arguments             |   ✓    | All arguments added and testing  |
-| Package downloading   |   ✓    | Testing downloading...           |
+| Package downloading   |   ?    | Untested yet...                  |
 | Package install (bin) |   ✓    | Testing installation             |
 | Package compiling     |   ✓    | Testing compiling...             |
-| Package removing      |   ✗    | Add soon....                     |
+| Package removing      |   ✓    | Add soon....                     |
 | Package update        |   ✗    | Planning                         |
-| Package verification  |   ✓    | Testing                          |
+| Package verification  |   ✓?   | Maybe work...?                   |
 | Repositories          |   ✗    | Planning...                      |
 | Mirrors               |   ✗    | Planning....                     |
-| Configuration         |   ✗    | Add soon....                     |
-| Localization          |   ✓    | Added full eng, ukr localization |
+| Configuration         |   ✓    | Added minimal config, full - soon|
+| Configuration         |   ✓?   | Testing alpha containers bwrap   |
+| Localization          |   ✓    | Added eng, ukr localization      |
 
   ---
 
@@ -68,14 +69,14 @@
   ```
 #### Compiling:
   ```fish
-  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr ..    
+  meson setup build --buildtype=release --prefix=/usr    
   ```
   ```fish
-  make
+  ninja -C build
   ```
 #### Install:
   ```fish
-  sudo make install    
+  sudo ninja -C build install    
   ```
   ---
 

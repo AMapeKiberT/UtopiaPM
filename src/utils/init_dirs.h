@@ -1,18 +1,15 @@
-//
-// Created by nam on 21.10.2025.
-//
-
 #ifndef UPM_INIT_DIRS_H
 #define UPM_INIT_DIRS_H
 #define _(STRING) gettext(STRING)
 
-char * whoami(); // free() or memory leak.
+/* Returns current username. Do NOT free — points into passwd struct. */
+const char *whoami(void);
 
-// Return codes     //
-// 1 - actual error //
-// 2 - user is root //
-int init_dirs();
+/* Return codes:
+ * 0 - OK
+ * 1 - error
+ * 2 - user is root  */
+int  init_dirs(void);
+bool check_for_existence(const char *path);
 
-bool check_for_existence(const char* path);
-
-#endif //UPM_INIT_DIRS_H
+#endif /* UPM_INIT_DIRS_H */

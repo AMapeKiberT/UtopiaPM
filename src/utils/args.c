@@ -111,7 +111,7 @@ int parse_args(const int argc, char** argv, Args * args) {
         if (match_arg(arg, "install") || match_arg(arg, "add")) {
             args->install = true;
         }
-        else if (match_arg(arg, "remove") || match_arg(arg, "delete")) {
+        else if (match_arg(arg, "remove") || match_arg(arg, "delete") || match_arg(arg, "rm") || match_arg(arg, "del")) {
             args->remove = true;
         }
         else if (match_arg(arg, "update")) {

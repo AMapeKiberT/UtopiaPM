@@ -1,44 +1,48 @@
-//
-// Created by amapekibert on 11/28/25.
-//
-
 #ifndef UPM_SERIALIZE_H
 #define UPM_SERIALIZE_H
+
 #include "yyjson.h"
+#include "../utils/arena.h"
 
 typedef struct {
-    char* name;
-    char* description;
-    char* arch;
-    char* version;
-    char* repository;
-    char* url;
-    char* author;
-    char* source;
-    char* type;
-    char* license;
+    /* All char* fields point into arena — do NOT free individually. */
+    Arena *arena;
 
-    char** deps;
-    size_t deps_count;
+    const char *name;
+    const char *description;
+    const char *arch;
+    const char *version;
+    const char *repository;
+    const char *url;
+    const char *author;
+    const char *source;
+    const char *type;
+    const char *license;
 
-    char** opt_deps;
-    size_t opt_deps_count;
+    const char **deps;
+    size_t       deps_count;
 
-    char** build_deps;
-    size_t build_deps_count;
+    const char **opt_deps;
+    size_t       opt_deps_count;
 
-    char** build;
-    size_t build_count;
+    const char **build_deps;
+    size_t       build_deps_count;
 
-    char** install;
-    size_t install_count;
+    const char **build;
+    size_t       build_count;
 
-    char** install_root;
-    size_t install_root_count;
+    const char **install;
+    size_t       install_count;
+
+    const char **install_root;
+    size_t       install_root_count;
 } Ubuild;
 
-void ubuild_init(Ubuild* ubuild);
-void ubuild_free(Ubuild* ubuild);
-int serialize_ubuild(const char* json_string, size_t json_len, Ubuild* out_ubuild);
+void ubuild_init(Ubuild *ubuild);
 
-#endif //UPM_SERIALIZE_H
+/* Single free releases all strings at once via arena. */
+void ubuild_free(Ubuild *ubuild);
+
+int  serialize_ubuild(const char *json_string, size_t json_len, Ubuild *out);
+
+#endif /* UPM_SERIALIZE_H */

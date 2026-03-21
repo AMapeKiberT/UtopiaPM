@@ -5,14 +5,14 @@
 #include "remove.h"
 
 #include <errno.h>
-#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <dirent.h>
+#include <stdbool.h>
 #include <unistd.h>
-#include <linux/limits.h>
+#include "../utils/upm_compat.h"
 #include <ctype.h>
 #include <sys/types.h>
 #include "yyjson.h"
@@ -143,7 +143,7 @@ static int remove_installed_path(const char* path) {
     return result;
 }
 
-static int remove_from_install_root(char** paths, size_t count) {
+static int remove_from_install_root(const char** paths, size_t count) {
     int errors = 0;
     for (size_t i = 0; i < count; i++) {
         const char* path = paths[i];
@@ -155,12 +155,12 @@ static int remove_from_install_root(char** paths, size_t count) {
     return errors == 0 ? 0 : 1;
 }
 
-static void normalize_inplace(char* path) {
+static void normalize_inplace(const char* path) {
     if (!path) {
         return;
     }
-    char* read_ptr = path;
-    char* write_ptr = path;
+    const char* read_ptr = path;
+    char* write_ptr = (char*)path;
     bool last_was_slash = false;
     while (*read_ptr) {
         if (*read_ptr == '/') {
@@ -175,6 +175,42 @@ static void normalize_inplace(char* path) {
         read_ptr++;
     }
     *write_ptr = '\0';
+}
+
+
+/* Remove wrapper scripts from local_bin for a given package */
+static void unlink_wrappers(const char *package_name, const char *pkg_path) {
+    char local_bin[PATH_MAX];
+    if (geteuid() == 0) {
+        snprintf(local_bin, sizeof(local_bin), "/usr/local/bin");
+    } else {
+        const char *home = getenv("HOME");
+        if (!home) return;
+        snprintf(local_bin, sizeof(local_bin), "%s/.local/bin", home);
+    }
+
+    /* Find version from pkg_path — last component after @ */
+    const char *at = strrchr(pkg_path ? pkg_path : "", '@');
+    const char *version = at ? at + 1 : nullptr;
+    if (!version) return;
+
+    char bin_dir[PATH_MAX];
+    snprintf(bin_dir, sizeof(bin_dir), "%s/usr/bin", pkg_path);
+
+    struct stat st;
+    if (stat(bin_dir, &st) != 0 || !S_ISDIR(st.st_mode)) return;
+
+    DIR *dir = opendir(bin_dir);
+    if (!dir) return;
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != NULL) {
+        if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
+        char wrapper[PATH_MAX];
+        snprintf(wrapper, sizeof(wrapper), "%s/%s@%s", local_bin, entry->d_name, version);
+        if (unlink(wrapper) == 0)
+            printf("\x1b[1;32m-> Removed wrapper\x1b[0m %s\n", wrapper);
+    }
+    closedir(dir);
 }
 
 static int remove_by_metadata(const char* package_name) {
@@ -213,7 +249,7 @@ static int remove_by_metadata(const char* package_name) {
     }
 
     size_t count = yyjson_arr_size(files);
-    char** paths = count ? malloc(count * sizeof(char*)) : NULL;
+    const char** paths = count ? malloc(count * sizeof(char*)) : NULL;
     if (count && !paths) {
         yyjson_doc_free(doc);
         return 1;
@@ -235,11 +271,19 @@ static int remove_by_metadata(const char* package_name) {
 
     int result = remove_from_install_root(paths, idx);
     for (size_t i = 0; i < idx; i++) {
-        free(paths[i]);
+        free((void*)paths[i]);
     }
     free(paths);
 
     if (result == 0) {
+        /* Get pkg_path from manifest to remove wrappers */
+        yyjson_doc* doc2 = yyjson_read_file(manifest_path, 0, NULL, NULL);
+        if (doc2) {
+            yyjson_val *r2 = yyjson_doc_get_root(doc2);
+            const char *pkg_path = yyjson_get_str(yyjson_obj_get(r2, "pkg_path"));
+            if (pkg_path) unlink_wrappers(package_name, pkg_path);
+            yyjson_doc_free(doc2);
+        }
         remove_path_recursive(package_dir);
         printf("\x1b[1;32m%s\x1b[0m %s\n", _("-> Removed"), package_name);
     }
