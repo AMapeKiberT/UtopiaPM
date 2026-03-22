@@ -7,7 +7,7 @@
 
 
 
-
+[![C23](https://img.shields.io/badge/23-grey?logo=c&style=for-the-badge&logoColor=white)](https://en.cppreference.com/w/c/23)
 [![Meson](https://img.shields.io/badge/meson-darkgreen?style=for-the-badge)]()
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](https://codeberg.org/titago/UtopiaPM/src/branch/main/LICENSE)
 
@@ -49,6 +49,7 @@
 | Mirrors               |   ✗    | Planning....                     |
 | Configuration         |   ✓    | Added minimal config, full - soon|
 | Containers            |   ✓?   | Testing alpha containers bwrap...|
+| ANSI Selectors  |   ✗    | Soon...                           |
 | Localization          |   ✓    | Added eng, ukr localization      |
 
   ---
